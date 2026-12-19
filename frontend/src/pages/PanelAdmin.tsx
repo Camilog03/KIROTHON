@@ -5,6 +5,7 @@ import { Alerta, Boton, Campo, Cargando, Tarjeta, Titulo, useCarga } from '../ui
 type Pestana = 'aliados' | 'limites' | 'estadisticas';
 interface Aliado { id: string; nombre: string; ubicacion: string; horario: string; estado: string; correo: string }
 interface Stats {
+  datosDemo: boolean;
   entregadosHoy: number; entregadosSemana: number; entregadosMes: number;
   cuposDonados: number; cuposDonadosUsados: number; cuposVencidosSinUsar: number;
   entregadosPorDia: { dia: string; entregados: number }[];
@@ -14,17 +15,23 @@ interface Stats {
 
 export default function PanelAdmin() {
   const [p, setP] = useState<Pestana>('estadisticas');
+  const stats = useCarga(() => api<Stats>('GET', '/admin/estadisticas'));
   const nombres: Record<Pestana, string> = { estadisticas: 'Estadísticas', aliados: 'Aliados', limites: 'Límites de uso' };
   return (
     <>
       <Titulo>Bienestar Universitario</Titulo>
+      {stats.datos?.datosDemo && (
+        <div className="mb-4">
+          <Alerta tipo="info"><strong>Datos de demostración.</strong> Las cifras, cafeterías e historial de este panel son ficticios y se crearon para la presentación.</Alerta>
+        </div>
+      )}
       <div role="tablist" aria-label="Secciones" className="mb-4 flex flex-wrap gap-2">
         {(Object.keys(nombres) as Pestana[]).map((k) => (
           <button key={k} role="tab" aria-selected={p === k} onClick={() => setP(k)}
             className={`min-h-11 rounded-full px-4 font-medium ${p === k ? 'bg-univalle-600 text-white' : 'border border-stone-500 bg-white'}`}>{nombres[k]}</button>
         ))}
       </div>
-      {p === 'estadisticas' && <Estadisticas />}
+      {p === 'estadisticas' && <Estadisticas s={stats.datos} cargando={stats.cargando} error={stats.error} />}
       {p === 'aliados' && <Aliados />}
       {p === 'limites' && <Limites />}
     </>
@@ -98,8 +105,7 @@ function Limites() {
   );
 }
 
-function Estadisticas() {
-  const { datos: s, cargando, error } = useCarga(() => api<Stats>('GET', '/admin/estadisticas'));
+function Estadisticas({ s, cargando, error }: { s: Stats | null; cargando: boolean; error: string }) {
   if (cargando && !s) return <Cargando />;
   if (!s) return <Alerta>{error}</Alerta>;
   const maxHora = Math.max(1, ...s.demandaPorHora.map((h) => h.reservas));

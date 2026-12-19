@@ -30,12 +30,12 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [ ] M3.5 Resultado de validación a pantalla casi completa, 3 s, cierre con toque y último resultado visible
 
 ## M4. Datos de demostración (R12)
-- [ ] M4.1 Horarios en `America/Bogota`, pasados → mañana
-- [ ] M4.2 Modo `npm run seed -- --demo`
-- [ ] M4.3 Historial de 30 días con cuenta sintética inactiva
-- [ ] M4.4 Prueba del seed: horarios válidos, historial presente y ninguna respuesta pública con datos personales
-- [ ] M4.5 Aviso "Datos de demostración" en el panel del admin (`meta.datos_demo` y `datosDemo` en estadísticas)
-- [ ] M4.6 README: cafeterías ficticias y modo demo
+- [x] M4.1 Horarios en `America/Bogota`, pasados → mañana
+- [x] M4.2 Modo `npm run seed -- --demo`
+- [x] M4.3 Historial de 30 días con cuenta sintética inactiva
+- [x] M4.4 Prueba del seed: horarios válidos, historial presente y ninguna respuesta pública con datos personales
+- [x] M4.5 Aviso "Datos de demostración" en el panel del admin (`meta.datos_demo` y `datosDemo` en estadísticas)
+- [x] M4.6 README: cafeterías ficticias y modo demo
 
 ## M5. Correcciones menores (R13 y R14)
 - [ ] M5.1 README y `engines` de `backend/package.json` a `>=22.18` (y su `description`); anotar que se probó con Node 22.24 y 24.24

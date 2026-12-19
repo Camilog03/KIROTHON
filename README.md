@@ -56,7 +56,22 @@ Contraseña de todos: `Univalle2025!`
 | Aliado (aprobado) | `aliado1@ejemplo.com` (Sazón del Lago), `aliado2@ejemplo.com` (Rincón de Ingeniería) |
 | Aliado (pendiente) | `aliado3@ejemplo.com` (Fogón de Salud) |
 
-El seed crea cupos que duran unas horas desde el momento en que lo ejecutas. Si se vencen, vuelve a ejecutar `npm run seed`.
+### Datos ficticios y modo demo
+
+**Todos los datos del seed son ficticios**: las cafeterías (Sazón del Lago, Rincón de Ingeniería, Fogón de Salud), sus ubicaciones, los usuarios, las donaciones y el historial se inventaron para la demostración. No corresponden a negocios ni personas reales.
+
+El seed crea:
+- Cupos con horarios de Colombia: desayuno 7:00 a 9:30 a.m., almuerzo 12:00 a 2:30 p.m., refrigerio 3:00 a 5:00 p.m. y excedentes del día 4:00 a 5:30 p.m. Si la franja de hoy ya terminó, el cupo se crea para mañana en el mismo horario.
+- 30 días de historial agregado (entregas, cupos vencidos y donaciones), para que las estadísticas del administrador y el contador de la portada tengan números con sentido. El historial pertenece a cuentas sintéticas inactivas que no pueden iniciar sesión. El panel del administrador muestra el aviso "Datos de demostración" mientras existan.
+
+**Modo demo** (para presentar a cualquier hora):
+
+```bash
+cd backend
+npm run seed -- --demo
+```
+
+Deja todos los cupos vigentes desde la hora actual redondeada hasta 4 horas después (por ejemplo, de 2:00 p.m. a 6:00 p.m.). Ejecútalo justo antes de presentar. Cada ejecución reemplaza la base de datos.
 
 ## Recorrido sugerido
 

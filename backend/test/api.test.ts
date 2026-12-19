@@ -11,7 +11,7 @@ let server: Server;
 let base = '';
 
 before(async () => {
-  sembrar(ctx);
+  sembrar(ctx, { historial: false }); // sin historial: las cifras de estas pruebas son exactas
   server = crearApp(ctx);
   await new Promise<void>((r) => server.listen(0, r));
   base = `http://localhost:${(server.address() as AddressInfo).port}`;

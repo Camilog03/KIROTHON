@@ -56,6 +56,7 @@ export function estadisticas(ctx: Ctx) {
 
   return {
     generadoEn: ahora.toISOString(),
+    datosDemo: get(ctx, `SELECT valor FROM meta WHERE clave = 'datos_demo'`)?.valor === '1',
     entregadosHoy: porDia[hoy] ?? 0,
     entregadosSemana: porSemana[semanaLocal(ahora)] ?? 0,
     entregadosMes: porMes[mesLocal(ahora)] ?? 0,
