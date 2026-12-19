@@ -49,7 +49,7 @@ export default function Donaciones() {
         </form>
       </Tarjeta>
 
-      <h2 className="mb-3 mt-8 text-xl font-bold text-emerald-900">Mi historial</h2>
+      <h2 className="mb-3 mt-8 text-xl font-bold text-univalle-800">Mi historial</h2>
       {historial.cargando && !historial.datos && <Cargando />}
       {historial.datos?.length === 0 && <p className="text-stone-700">Aún no has registrado donaciones.</p>}
       <ul className="space-y-3">
@@ -60,10 +60,10 @@ export default function Donaciones() {
               <p className="text-sm text-stone-700">{fechaHora(d.fecha)}{d.anonimo ? ' · Anónima' : ''}</p>
               {d.estado === 'pendiente'
                 ? <p className="mt-1 text-amber-900">⏳ Pendiente de confirmación por la cafetería</p>
-                : <p className="mt-1 text-emerald-900">✅ {d.entregados} de {d.cantidad} entregados</p>}
+                : <p className="mt-1 text-green-900">✅ {d.entregados} de {d.cantidad} entregados</p>}
               {d.estado === 'confirmada' && (
                 <div className="mt-2 h-2 rounded-full bg-stone-200" role="progressbar" aria-valuemin={0} aria-valuemax={d.cantidad} aria-valuenow={d.entregados} aria-label="Cupos entregados">
-                  <div className="h-2 rounded-full bg-emerald-700" style={{ width: `${(d.entregados / d.cantidad) * 100}%` }} />
+                  <div className="h-2 rounded-full bg-green-700" style={{ width: `${(d.entregados / d.cantidad) * 100}%` }} />
                 </div>
               )}
             </Tarjeta>

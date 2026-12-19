@@ -2,4 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+/* Foco visible: azul oscuro sobre fondos claros (6.4:1 sobre stone-50). */
+:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+/* Sobre superficies rojas el azul casi no se ve (1.14:1): se usa blanco (5.88:1). */
+.sobre-rojo :focus-visible { outline-color: #FFFFFF; }

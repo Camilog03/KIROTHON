@@ -1,6 +1,6 @@
 # Diseño: Identidad visual, portada y presentación
 
-> **Estado: borrador pendiente de aprobación.**
+> **Estado: aprobada.** Las 8 decisiones de la sección 9 fueron aprobadas.
 
 ## 1. Alcance
 Cambios sobre la app existente. El backend solo recibe tres adiciones: `GET /api/impacto`, el seed realista y el límite de login. El frontend recibe el cambio de paleta, la portada y las mejoras de experiencia. No se tocan reservas, límites de uso, QR ni reglas de anonimato.
@@ -63,6 +63,12 @@ Texto normal exige 4.5:1. Bordes, íconos y foco exigen 3:1.
 | Foco blanco sobre `univalle-600` | 5.88 | AA (no texto) |
 | **Borde de campo `stone-400` (actual) sobre blanco** | **2.52** | **Falla** |
 | Borde de campo `stone-500` sobre blanco | 4.80 | AA (no texto) |
+| `univalle-700` sobre `stone-50` (enlaces en el fondo general) | 7.49 | AA |
+| `stone-800` sobre `stone-100` (hover del botón secundario) | 13.90 | AA |
+| `red-800` sobre `red-50` (hover del botón peligro) | 7.60 | AA |
+| Borde `stone-500` sobre `stone-50` (campos sobre el fondo general) | 4.59 | AA (no texto) |
+| Relleno `green-700` sobre `stone-200` (barra de progreso) | 3.99 | AA (no texto) |
+| Relleno `univalle-600` sobre blanco (barras de demanda) | 5.88 | AA (no texto) |
 
 Dos problemas detectados y su corrección:
 1. El foco azul no se ve sobre el encabezado rojo. En el encabezado el foco será blanco.
@@ -96,11 +102,13 @@ Pila del sistema (`ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif`), t
 - Historial de 30 días: por cada día se crean cupos pasados (donación y excedente), filas en `entregas` con horas dentro de las franjas y algunas reservas `vencida`. Todas las reservas históricas usan una única cuenta sintética `historial-demo@correounivalle.edu.co`, con estado `inactivo` y contraseña aleatoria que no se guarda. El login exige `estado = 'activo'`, así que nadie puede entrar con ella.
 - Cafeterías ficticias propuestas: Sazón del Lago (Plazoleta central), Rincón de Ingeniería (Edificio 350), Fogón de Salud (Facultad de Salud, pendiente de aprobación).
 - `seed-cli.ts` lee `--demo` de `process.argv`.
+- **Aviso "Datos de demostración" (aprobado):** el seed guarda `datos_demo = 1` en una tabla nueva `meta(clave, valor TEXT)`. No se usa `configuracion` para no mezclarlo con los límites editables. `GET /admin/estadisticas` agrega el campo `datosDemo: boolean` y el panel del administrador muestra un aviso visible cuando es verdadero. En una base sin seed, el campo es `false` y no aparece el aviso.
 
 ## 6. Límite de intentos de login (R13)
 - Tabla `intentos_login(correo, fecha)`. En `login`: contar los fallos de los últimos 15 minutos del correo normalizado. Si son 5 o más, responder `429 demasiados_intentos` con los minutos restantes, sin evaluar la contraseña. Cada fallo inserta una fila, también cuando el correo no existe. Un acceso exitoso borra las filas del correo. Se limpian de forma oportunista las filas con más de 15 minutos.
 - Es una comprobación previa: el flujo de login existente no cambia.
-- **Compromiso conocido:** el bloqueo es por correo, así que alguien podría impedir el acceso a una cuenta ajena durante 15 minutos. Se acepta para el piloto. En AWS lo cubre Cognito.
+- **Riesgo conocido (aceptado para el piloto):** el bloqueo es solo por correo, así que alguien puede impedir el acceso a una cuenta ajena durante 15 minutos enviando intentos fallidos.
+- **Mejora futura:** limitar por correo **y** por IP (por ejemplo, 5 intentos por correo y 20 por IP cada 15 minutos) y/o aumentar la espera de forma progresiva. En AWS lo cubre Cognito con su protección contra fuerza bruta.
 - Pruebas: bloqueo al sexto intento, contraseña correcta rechazada durante el bloqueo, reinicio tras éxito, liberación a los 15 minutos (reloj inyectable) y correos inexistentes también limitados.
 
 ## 7. Versión de Node (R14)
@@ -111,7 +119,7 @@ Se probó con Node 22.24 y 24.24 (23 pruebas, todas pasan). El mínimo `22.18` s
 - Frontend: `cd frontend && npm run build` tras cada bloque. **El sandbox de Kiro Web no puede ejecutarlo** (npm bloqueado), así que lo corre el usuario y comparte la salida. Mientras tanto se comprueba la sintaxis de los `.tsx` con el compilador de TypeScript.
 - Prueba de que no quedan restos: `grep -rn "emerald" frontend/src` no devuelve nada.
 
-## 9. Decisiones de diseño por aprobar
+## 9. Decisiones de diseño (todas aprobadas)
 1. El resultado de validación se puede cerrar con un toque y el último queda escrito bajo el escáner. Motivo: un resultado que desaparece solo a los 3 s puede incumplir WCAG 2.2.1 (límite de tiempo).
 2. La cuenta regresiva se anuncia al lector de pantalla solo al cruzar 30 y 10 minutos.
 3. El bloqueo de login por correo permite que alguien bloquee una cuenta ajena durante 15 minutos. Se acepta en el piloto.

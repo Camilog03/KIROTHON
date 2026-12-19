@@ -37,7 +37,7 @@ export default function Login() {
         {error && <Alerta>{error}</Alerta>}
         <Boton type="submit" disabled={enviando} className="w-full">{enviando ? 'Entrando…' : 'Entrar'}</Boton>
       </form>
-      <p className="mt-4 text-center text-sm">¿Aún no tienes cuenta? <Link className="font-semibold text-emerald-800 underline" to="/registro">Crear cuenta</Link></p>
+      <p className="mt-4 text-center text-sm">¿Aún no tienes cuenta? <Link className="font-semibold text-univalle-700 underline" to="/registro">Crear cuenta</Link></p>
     </Tarjeta>
   );
 }

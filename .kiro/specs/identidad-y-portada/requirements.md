@@ -1,6 +1,6 @@
 # Requisitos: Identidad visual, portada y presentación
 
-> **Estado: borrador pendiente de aprobación.** No se programa nada hasta que se apruebe.
+> **Estado: aprobada.**
 
 Spec complementaria de `.kiro/specs/plato-solidario/` (R1 a R8). Objetivo: que la app se vea como un producto de la Universidad del Valle, que el jurado del Kirothon entienda el problema en segundos y que la demo sea creíble.
 
@@ -60,6 +60,7 @@ El despliegue en AWS (Amplify y backend) irá en la spec `despliegue-demo-gratis
 4. EL seed DEBE usar cafeterías y ubicaciones verosímiles de la sede Meléndez, y el README DEBE aclarar que son datos ficticios y documentar el modo `--demo`.
 5. EL seed DEBE crear 30 días de historial de entregas, cupos y reservas vencidas, solo agregados y asociados a una única cuenta sintética que no puede iniciar sesión.
 6. LAS estadísticas del administrador y el contador de la portada DEBEN mostrar cifras con sentido tras ejecutar el seed.
+7. MIENTRAS la base contenga datos sembrados, EL panel del administrador DEBE mostrar el aviso "Datos de demostración".
 
 ## R13. Límite de intentos de inicio de sesión (amplía R1 de `plato-solidario`)
 1. CUANDO un mismo correo acumule 5 inicios de sesión fallidos en 15 minutos, EL SISTEMA DEBE responder 429 con un mensaje amable que indique cuánto esperar.

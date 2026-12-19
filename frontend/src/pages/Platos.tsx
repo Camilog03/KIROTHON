@@ -82,7 +82,7 @@ export default function Platos() {
                   <p className="text-sm text-stone-700">📍 {c.aliado.ubicacion}</p>
                   <p className="text-sm text-stone-700">🕒 Recoge de {rango(c.inicio, c.fin)}</p>
                 </div>
-                <p className="shrink-0 rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-900">{c.cantidadDisponible} {c.cantidadDisponible === 1 ? 'cupo' : 'cupos'}</p>
+                <p className="shrink-0 rounded-full bg-univalle-100 px-3 py-1 text-sm font-semibold text-univalle-800">{c.cantidadDisponible} {c.cantidadDisponible === 1 ? 'cupo' : 'cupos'}</p>
               </div>
               <Boton className="mt-3 w-full" disabled={!!reclamando} onClick={() => reclamar(c.id)}>
                 {reclamando === c.id ? 'Reservando…' : 'Reclamar mi plato'}

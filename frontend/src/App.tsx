@@ -29,9 +29,9 @@ function Inicio() {
 
 function Menu() {
   const { usuario, salir } = useAuth();
-  const enlace = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-2 font-medium ${isActive ? 'bg-emerald-900' : 'hover:bg-emerald-800'}`;
+  const enlace = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-2 font-medium ${isActive ? 'bg-univalle-900' : 'hover:bg-univalle-700'}`;
   return (
-    <header className="bg-emerald-700 text-white">
+    <header className="sobre-rojo bg-univalle-600 text-white">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link to="/" className="text-lg font-bold">🍽️ Plato Solidario</Link>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 text-sm">
@@ -42,7 +42,7 @@ function Menu() {
           {usuario?.rol === 'donante' && <NavLink to="/donaciones" className={enlace}>Mis donaciones</NavLink>}
           {usuario?.rol === 'aliado' && <NavLink to="/aliado" className={enlace}>Mi cafetería</NavLink>}
           {usuario?.rol === 'admin' && <NavLink to="/admin" className={enlace}>Panel</NavLink>}
-          {usuario && <button onClick={salir} className="rounded-lg px-3 py-2 font-medium hover:bg-emerald-800">Salir</button>}
+          {usuario && <button onClick={salir} className="rounded-lg px-3 py-2 font-medium hover:bg-univalle-700">Salir</button>}
         </nav>
       </div>
     </header>

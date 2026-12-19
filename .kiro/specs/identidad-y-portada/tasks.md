@@ -1,20 +1,20 @@
 # Tareas: Identidad visual, portada y presentación
 
-> **Estado: borrador pendiente de aprobación. No se programa nada hasta que se apruebe.**
+> **Estado: aprobada. En ejecución.** Prioridad si falta tiempo: M1, M2 y M4.
 
 Leyenda: `[x]` hecho · `[ ]` pendiente.
 Después de cada bloque: `cd backend && npm test` y `cd frontend && npm run build` (este último lo corre el usuario si el entorno no tiene npm).
 El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 
 ## M1. Identidad visual (R9)
-- [ ] M1.1 Paleta `univalle` en `tailwind.config.js` con la constante `ROJO_PRINCIPAL`
-- [ ] M1.2 Reemplazar todas las clases `emerald-*` (`ui.tsx`, `App.tsx`, `Escaner.tsx` y `pages/*`)
-- [ ] M1.3 Alertas de error con ⚠️, éxito en verde, información en azul, botón `peligro` con contorno y botón secundario neutro
-- [ ] M1.4 Fondo `stone-50`, tipografía del sistema, títulos en negrita
-- [ ] M1.5 `theme-color`, `theme_color` del manifiesto e `icon.svg` nuevo (plato y corazón blancos sobre `#C8102E`)
-- [ ] M1.6 Foco azul en fondos claros y blanco sobre rojo; bordes de campo a `stone-500`
-- [ ] M1.7 Validar cada combinación nueva y actualizar la tabla de contrastes de `design.md`
-- [ ] M1.8 Comprobar que `grep -rn emerald frontend/src` no devuelve nada
+- [x] M1.1 Paleta `univalle` en `tailwind.config.js` con la constante `ROJO_PRINCIPAL`
+- [x] M1.2 Reemplazar todas las clases `emerald-*` (`ui.tsx`, `App.tsx`, `Escaner.tsx` y `pages/*`)
+- [x] M1.3 Alertas de error con ⚠️, éxito en verde, información en azul, botón `peligro` con contorno y botón secundario neutro
+- [x] M1.4 Fondo `stone-50`, tipografía del sistema, títulos en negrita
+- [x] M1.5 `theme-color`, `theme_color` del manifiesto e `icon.svg` nuevo (plato y corazón blancos sobre `#C8102E`)
+- [x] M1.6 Foco azul en fondos claros y blanco sobre rojo; bordes de campo a `stone-500`
+- [x] M1.7 Validar cada combinación nueva y actualizar la tabla de contrastes de `design.md`
+- [x] M1.8 Comprobar que `grep -rn emerald frontend/src` no devuelve nada
 
 ## M2. Portada pública (R10)
 - [ ] M2.1 `GET /api/impacto` en el backend y su prueba (solo dos claves, ambas números)
@@ -34,7 +34,8 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [ ] M4.2 Modo `npm run seed -- --demo`
 - [ ] M4.3 Historial de 30 días con cuenta sintética inactiva
 - [ ] M4.4 Prueba del seed: horarios válidos, historial presente y ninguna respuesta pública con datos personales
-- [ ] M4.5 README: cafeterías ficticias y modo demo
+- [ ] M4.5 Aviso "Datos de demostración" en el panel del admin (`meta.datos_demo` y `datosDemo` en estadísticas)
+- [ ] M4.6 README: cafeterías ficticias y modo demo
 
 ## M5. Correcciones menores (R13 y R14)
 - [ ] M5.1 README y `engines` de `backend/package.json` a `>=22.18` (y su `description`); anotar que se probó con Node 22.24 y 24.24

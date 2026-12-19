@@ -33,7 +33,7 @@ export default function MiPlato() {
         {aviso && <div className="mb-4"><Alerta tipo="ok">{aviso}</Alerta></div>}
         <Tarjeta className="text-center">
           <p className="mb-3">No tienes ningún plato reservado.</p>
-          <Link to="/platos" className="inline-block min-h-12 rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white">Ver platos disponibles</Link>
+          <Link to="/platos" className="inline-block min-h-12 rounded-xl bg-univalle-600 px-5 py-3 font-semibold text-white">Ver platos disponibles</Link>
         </Tarjeta>
       </>
     );

@@ -21,7 +21,7 @@ export default function PanelAdmin() {
       <div role="tablist" aria-label="Secciones" className="mb-4 flex flex-wrap gap-2">
         {(Object.keys(nombres) as Pestana[]).map((k) => (
           <button key={k} role="tab" aria-selected={p === k} onClick={() => setP(k)}
-            className={`min-h-11 rounded-full px-4 font-medium ${p === k ? 'bg-emerald-700 text-white' : 'border border-stone-400 bg-white'}`}>{nombres[k]}</button>
+            className={`min-h-11 rounded-full px-4 font-medium ${p === k ? 'bg-univalle-600 text-white' : 'border border-stone-500 bg-white'}`}>{nombres[k]}</button>
         ))}
       </div>
       {p === 'estadisticas' && <Estadisticas />}
@@ -104,7 +104,7 @@ function Estadisticas() {
   if (!s) return <Alerta>{error}</Alerta>;
   const maxHora = Math.max(1, ...s.demandaPorHora.map((h) => h.reservas));
   const Dato = ({ n, t }: { n: number; t: string }) => (
-    <Tarjeta className="text-center"><p className="text-3xl font-bold text-emerald-800">{n}</p><p className="text-sm text-stone-700">{t}</p></Tarjeta>
+    <Tarjeta className="text-center"><p className="text-3xl font-bold text-univalle-800">{n}</p><p className="text-sm text-stone-700">{t}</p></Tarjeta>
   );
   return (
     <div className="space-y-6">
@@ -124,7 +124,7 @@ function Estadisticas() {
           {s.demandaPorHora.map((h) => (
             <li key={h.hora} className="flex items-center gap-2 text-sm">
               <span className="w-14">{h.hora}:00</span>
-              <span className="h-4 rounded bg-emerald-700" style={{ width: `${(h.reservas / maxHora) * 70}%` }} />
+              <span className="h-4 rounded bg-univalle-600" style={{ width: `${(h.reservas / maxHora) * 70}%` }} />
               <span>{h.reservas}</span>
             </li>
           ))}

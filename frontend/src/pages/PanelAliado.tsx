@@ -32,7 +32,7 @@ export default function PanelAliado() {
       <div role="tablist" aria-label="Secciones" className="mb-4 flex flex-wrap gap-2">
         {(Object.keys(nombres) as Pestana[]).map((p) => (
           <button key={p} role="tab" aria-selected={pestana === p} onClick={() => setPestana(p)}
-            className={`min-h-11 rounded-full px-4 font-medium ${pestana === p ? 'bg-emerald-700 text-white' : 'border border-stone-400 bg-white'}`}>{nombres[p]}</button>
+            className={`min-h-11 rounded-full px-4 font-medium ${pestana === p ? 'bg-univalle-600 text-white' : 'border border-stone-500 bg-white'}`}>{nombres[p]}</button>
         ))}
       </div>
       {pestana === 'validar' && <Validar />}
@@ -68,7 +68,7 @@ function Validar() {
   return (
     <Tarjeta>
       {res && (
-        <div role="status" className={`mb-4 rounded-2xl p-6 text-center text-2xl font-bold ${res.valido ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'}`}>{res.mensaje}</div>
+        <div role="status" className={`mb-4 rounded-2xl p-6 text-center text-2xl font-bold ${res.valido ? 'bg-green-100 text-green-900' : 'bg-amber-100 text-stone-900'}`}>{res.mensaje}</div>
       )}
       {camara ? (
         <>
