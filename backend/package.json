@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "API local de Plato Solidario Univalle (sin dependencias externas, Node 24+)",
-  "engines": { "node": ">=24" },
+  "description": "API local de Plato Solidario Univalle (sin dependencias externas, Node 22.18+)",
+  "engines": { "node": ">=22.18" },
   "scripts": {
     "dev": "node --disable-warning=ExperimentalWarning --watch src/server.ts",
     "start": "node --disable-warning=ExperimentalWarning src/server.ts",

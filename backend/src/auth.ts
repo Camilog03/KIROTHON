@@ -6,6 +6,24 @@ import { DOMINIO_INSTITUCIONAL, esCorreoInstitucional, esCorreoValido, normaliza
 
 const VIGENCIA_CODIGO_MS = 15 * 60 * 1000;
 const VIGENCIA_TOKEN_S = 8 * 60 * 60;
+const MAX_FALLOS_LOGIN = 5;
+const VENTANA_LOGIN_MS = 15 * 60 * 1000;
+
+/**
+ * Si el correo ya acumuló 5 fallos en 15 minutos, responde 429 SIN evaluar la contraseña.
+ * Cuenta también correos que no existen, para no revelar cuáles están registrados.
+ */
+function revisarBloqueoLogin(ctx: Ctx, correo: string): void {
+  const ahora = ctx.now().getTime();
+  const desde = new Date(ahora - VENTANA_LOGIN_MS).toISOString();
+  run(ctx, 'DELETE FROM intentos_login WHERE fecha <= ?', desde); // limpieza oportunista
+  const fallos = all(ctx, 'SELECT fecha FROM intentos_login WHERE correo = ? AND fecha > ? ORDER BY fecha', correo, desde);
+  if (fallos.length < MAX_FALLOS_LOGIN) return;
+  // El bloqueo termina cuando el fallo que lo completó cumple 15 minutos.
+  const libera = Date.parse(fallos[fallos.length - MAX_FALLOS_LOGIN]!.fecha) + VENTANA_LOGIN_MS;
+  const minutos = Math.max(1, Math.ceil((libera - ahora) / 60_000));
+  throw new HttpError(429, 'demasiados_intentos', `Hiciste varios intentos sin éxito. Por seguridad, espera ${minutos} ${minutos === 1 ? 'minuto' : 'minutos'} e inténtalo de nuevo.`);
+}
 
 export function registrar(ctx: Ctx, body: unknown) {
   const o = obj(body);
@@ -92,10 +110,14 @@ export function reenviarCodigo(ctx: Ctx, body: unknown) {
 export function login(ctx: Ctx, body: unknown) {
   const o = obj(body);
   const correo = normalizarCorreo(texto(o, 'correo', 3, 120));
+  const password = texto(o, 'password', 1, 100);
+  revisarBloqueoLogin(ctx, correo);
   const u = get(ctx, 'SELECT * FROM usuarios WHERE correo = ?', correo);
-  if (!u || !verificarPassword(texto(o, 'password', 1, 100), u.pass_hash)) {
+  if (!u || !verificarPassword(password, u.pass_hash)) {
+    run(ctx, 'INSERT INTO intentos_login (correo, fecha) VALUES (?, ?)', correo, ctx.now().toISOString());
     throw new HttpError(401, 'credenciales_invalidas', 'Correo o contraseña incorrectos.');
   }
+  run(ctx, 'DELETE FROM intentos_login WHERE correo = ?', correo); // acceso exitoso: se reinicia el conteo
   if (u.estado !== 'activo') {
     throw new HttpError(403, 'cuenta_sin_verificar', 'Primero activa tu cuenta con el código que te enviamos al correo.');
   }

@@ -138,3 +138,12 @@ test('GET /impacto es público y solo devuelve dos números', async () => {
   // nada que parezca un dato personal
   assert.doesNotMatch(JSON.stringify(data), /@|estudiante|correo|nombre|id/i);
 });
+
+test('login por HTTP: el 6.º intento fallido responde 429 con mensaje amable', async () => {
+  const intento = () => api('POST', '/auth/login', undefined, { correo: 'bloqueo@ejemplo.com', password: 'mala-clave' });
+  for (let i = 0; i < 5; i++) assert.equal((await intento()).status, 401);
+  const r = await intento();
+  assert.equal(r.status, 429);
+  assert.equal(r.data.error.codigo, 'demasiados_intentos');
+  assert.match(r.data.error.mensaje, /espera \d+ minutos?/);
+});

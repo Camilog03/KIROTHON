@@ -38,15 +38,15 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [x] M4.6 README: cafeterías ficticias y modo demo
 
 ## M5. Correcciones menores (R13 y R14)
-- [ ] M5.1 README y `engines` de `backend/package.json` a `>=22.18` (y su `description`); anotar que se probó con Node 22.24 y 24.24
-- [ ] M5.2 Límite de intentos de login con sus pruebas
-- [ ] M5.3 README: recorrido sugerido que empieza por la portada
+- [x] M5.1 README y `engines` de `backend/package.json` a `>=22.18` (y su `description`); anotar que se probó con Node 22.24 y 24.24
+- [x] M5.2 Límite de intentos de login con sus pruebas
+- [x] M5.3 README: recorrido sugerido que empieza por la portada
 
 ## Criterios de aceptación finales
-- [ ] No queda ninguna clase `emerald-*` en el frontend
-- [ ] Un usuario sin sesión que entra a `/` ve la portada, entiende el problema y sabe qué hacer en menos de 10 segundos
-- [ ] Los errores se distinguen claramente de los elementos de marca
-- [ ] Todas las combinaciones de color cumplen contraste AA y están en `design.md`
-- [ ] Los horarios de la demo son realistas
-- [ ] `npm test` del backend y `npm run build` del frontend pasan
-- [ ] Este `tasks.md` queda actualizado con lo hecho y lo pendiente
+- [x] No queda ninguna clase `emerald-*` en el frontend (`grep -rn emerald frontend` → 0)
+- [ ] Un usuario sin sesión que entra a `/` ve la portada, entiende el problema y sabe qué hacer en menos de 10 segundos (**pendiente: revisión en el navegador**)
+- [x] Los errores se distinguen claramente de los elementos de marca (por código; falta la revisión visual en el navegador)
+- [x] Todas las combinaciones de color cumplen contraste AA y están en `design.md`
+- [x] Los horarios de la demo son realistas
+- [ ] `npm test` del backend (39 pruebas, Node 22.24 y 24.24: **pasan**) y `npm run build` del frontend (**pendiente: lo corre el usuario**, el sandbox no tiene npm)
+- [x] Este `tasks.md` queda actualizado con lo hecho y lo pendiente

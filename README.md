@@ -6,12 +6,12 @@ Conecta de forma **digna y anónima** a estudiantes que necesitan almorzar con d
 Esta versión corre **100 % en tu computador**, sin servicios de AWS(Con posible implementacion en Amplify).
 
 - Especificación: [`.kiro/specs/plato-solidario/`](.kiro/specs/plato-solidario) (`requirements.md`, `design.md`, `tasks.md`)
-- Backend: `backend/` (Node 24, sin dependencias externas, SQLite)
+- Backend: `backend/` (Node 22.18 o superior, sin dependencias externas, SQLite)
 - Frontend: `frontend/` (React + Vite + TypeScript + Tailwind, PWA)
 
 ## Requisitos
 
-- **Node.js 24 o superior** (el backend usa `node:sqlite` y ejecuta TypeScript directamente). Revisa con `node -v`.
+- **Node.js 22.18 o superior**. El backend usa `node:sqlite` (sin bandera desde 22.13) y ejecuta TypeScript directamente (sin bandera desde 22.18). Se probó con **Node 22.24 y 24.24** (39 pruebas, todas pasan). Revisa tu versión con `node -v`.
 - npm 10 o superior.
 
 ## Puesta en marcha (paso a paso)
@@ -75,10 +75,13 @@ Deja todos los cupos vigentes desde la hora actual redondeada hasta 4 horas desp
 
 ## Recorrido sugerido
 
-1. **Estudiante:** entra como `estudiante1…` → "Reclamar mi plato" → verás el QR y el código de 6 caracteres.
+0. **Portada:** abre <http://localhost:5173> sin iniciar sesión. Verás el mensaje principal, "¿Cómo funciona?", la sección de privacidad y el contador de platos entregados este mes. "Necesito un plato" y "Quiero donar" llevan al registro con el rol ya elegido.
+1. **Estudiante:** entra como `estudiante1…` → "Reclamar mi plato" → verás el QR, la cuenta regresiva y el código de 6 caracteres.
 2. **Aliado:** entra como `aliado1@ejemplo.com` (en otra ventana o sesión privada) → "Validar entrega" → escribe el código → "✅ Válido: 1 almuerzo".
 3. **Donante:** entra como `donante@ejemplo.com` → registra una donación → el aliado la confirma en "Donaciones" → aparecen los cupos.
-4. **Admin:** entra como `admin@ejemplo.com` → estadísticas, límites, aprobar a `aliado3` y exportar CSV.
+4. **Admin:** entra como `admin@ejemplo.com` → estadísticas (con el aviso "Datos de demostración"), límites, aprobar a `aliado3` y exportar CSV.
+
+**Seguridad del inicio de sesión:** tras 5 intentos fallidos con el mismo correo en 15 minutos, la app pide esperar unos minutos antes de volver a intentar.
 
 ## Correos y verificación (sin SES)
 

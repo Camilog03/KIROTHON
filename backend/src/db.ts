@@ -89,6 +89,8 @@ CREATE TABLE IF NOT EXISTS entregas (
 );
 CREATE TABLE IF NOT EXISTS configuracion (clave TEXT PRIMARY KEY, valor INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS recordatorios (estudiante_id TEXT NOT NULL, mes TEXT NOT NULL, PRIMARY KEY (estudiante_id, mes));
+CREATE TABLE IF NOT EXISTS intentos_login (correo TEXT NOT NULL, fecha TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_intentos_correo ON intentos_login(correo, fecha);
 CREATE TABLE IF NOT EXISTS meta (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, para TEXT NOT NULL, asunto TEXT NOT NULL, cuerpo TEXT NOT NULL, fecha TEXT NOT NULL);
 `;
