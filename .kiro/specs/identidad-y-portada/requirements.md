@@ -13,7 +13,7 @@ Formato EARS. Zona horaria de referencia: `America/Bogota` (UTC-5).
 - Accesibilidad WCAG 2.1 AA: contraste mínimo 4.5:1 en texto normal y 3:1 en bordes, íconos y foco; objetivos táctiles de 48 px; etiquetas y foco visible.
 
 ## Fuera de esta spec
-El despliegue en AWS (Amplify y backend) irá en la spec `despliegue-demo-gratis`. La Fase 1 de `plato-solidario/tasks.md` (CDK, Cognito, DynamoDB) sigue siendo el camino a producción.
+El despliegue en AWS es trabajo futuro: esta entrega corre solo en local. La Fase 1 de `plato-solidario/tasks.md` (CDK, Cognito, DynamoDB) queda como camino a producción.
 
 ## R9. Identidad visual de Univalle
 **Historia:** Como jurado o usuario, quiero que la app se vea como un producto de la Universidad del Valle.
@@ -50,7 +50,7 @@ El despliegue en AWS (Amplify y backend) irá en la spec `despliegue-demo-gratis
 4. EL historial del donante DEBE mostrar por donación una barra de progreso y "Tu donación ya alimentó a N de M estudiantes 💛". CUANDO estén todos entregados, DEBE mostrar un mensaje de agradecimiento.
 5. EL encabezado DEBE mostrar el ícono, "Plato Solidario" y "Univalle" en texto pequeño, y DEBE mantenerse ordenado en una sola fila en pantallas de 360 px.
 6. TODOS los estados vacíos DEBEN usar tono amable y ofrecer una acción clara.
-7. CUANDO el aliado valide un código, EL SISTEMA DEBE mostrar el resultado ("✅ Válido: 1 almuerzo" o "⚠️ No válido" con el motivo) a pantalla casi completa y volver al escáner a los 3 segundos.
+7. CUANDO el aliado valide un código, EL SISTEMA DEBE mostrar el resultado ("✅ Válido: 1 almuerzo" o "⚠️ No válido" con el motivo) a pantalla casi completa y, a los 3 segundos, cerrarlo y volver al escáner si se estaba usando la cámara.
 8. EL resultado DEBE poder cerrarse antes con un toque, y el último resultado DEBE quedar escrito bajo el escáner, para no depender de que la persona alcance a leerlo en 3 segundos.
 
 ## R12. Datos de demostración realistas
@@ -58,7 +58,7 @@ El despliegue en AWS (Amplify y backend) irá en la spec `despliegue-demo-gratis
 2. SI al ejecutar el seed un horario de hoy ya terminó, ENTONCES EL seed DEBE crearlo para mañana en el mismo horario.
 3. CUANDO se ejecute `npm run seed -- --demo`, EL seed DEBE dejar todos los cupos vigentes desde la hora redondeada actual hasta 4 horas después (por ejemplo, de 2:00 p.m. a 6:00 p.m.).
 4. EL seed DEBE usar cafeterías y ubicaciones verosímiles de la sede Meléndez, y el README DEBE aclarar que son datos ficticios y documentar el modo `--demo`.
-5. EL seed DEBE crear 30 días de historial de entregas, cupos y reservas vencidas, solo agregados y asociados a una única cuenta sintética que no puede iniciar sesión.
+5. EL seed DEBE crear 30 días de historial de entregas, cupos y reservas vencidas, solo agregados y asociados a dos cuentas sintéticas inactivas que no pueden iniciar sesión (un estudiante y un donante que agrupa las donaciones de la comunidad).
 6. LAS estadísticas del administrador y el contador de la portada DEBEN mostrar cifras con sentido tras ejecutar el seed.
 7. MIENTRAS la base contenga datos sembrados, EL panel del administrador DEBE mostrar el aviso "Datos de demostración".
 

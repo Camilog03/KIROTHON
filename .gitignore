@@ -2,3 +2,10 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# Secretos y datos locales: nunca se versionan
+.env
+.env.*
+*.db
+*.db-*
+backend/data/*.db*

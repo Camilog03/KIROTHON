@@ -112,7 +112,7 @@ Detalle en `docs/revision-accesibilidad-y-lenguaje.md`. Cambios de diseño que c
 
 ## 5. Datos de demostración (R12)
 - `sembrar(ctx, { demo })`. Sin `--demo`: horarios fijos de Colombia y, si ya pasaron, para mañana. Con `--demo`: de la hora redondeada actual a 4 horas después.
-- Historial de 30 días: por cada día se crean cupos pasados (donación y excedente), filas en `entregas` con horas dentro de las franjas y algunas reservas `vencida`. Todas las reservas históricas usan una única cuenta sintética `historial-demo@correounivalle.edu.co`, con estado `inactivo` y contraseña aleatoria que no se guarda. El login exige `estado = 'activo'`, así que nadie puede entrar con ella.
+- Historial de 30 días: por cada día se crean cupos pasados (donación y excedente), filas en `entregas` con horas dentro de las franjas y algunas reservas `vencida`. Las reservas históricas usan una cuenta sintética de estudiante (`historial-demo@correounivalle.edu.co`) y las donaciones históricas de la comunidad, una cuenta sintética de donante (`donaciones-demo@ejemplo.com`). Ambas tienen estado `inactivo` y una contraseña aleatoria que no se guarda. El login exige `estado = 'activo'`, así que nadie puede entrar con ella.
 - Cafeterías ficticias propuestas: Sazón del Lago (Plazoleta central), Rincón de Ingeniería (Edificio 350), Fogón de Salud (Facultad de Salud, pendiente de aprobación).
 - `seed-cli.ts` lee `--demo` de `process.argv`.
 - **Aviso "Datos de demostración" (aprobado):** el seed guarda `datos_demo = 1` en una tabla nueva `meta(clave, valor TEXT)`. No se usa `configuracion` para no mezclarlo con los límites editables. `GET /admin/estadisticas` agrega el campo `datosDemo: boolean` y el panel del administrador muestra un aviso visible cuando es verdadero. En una base sin seed, el campo es `false` y no aparece el aviso.
@@ -136,7 +136,7 @@ Se probó con Node 22.24 y 24.24 (23 pruebas, todas pasan). El mínimo `22.18` s
 1. El resultado de validación se puede cerrar con un toque y el último queda escrito bajo el escáner. Motivo: un resultado que desaparece solo a los 3 s puede incumplir WCAG 2.2.1 (límite de tiempo).
 2. La cuenta regresiva se anuncia al lector de pantalla solo al cruzar 30 y 10 minutos.
 3. El bloqueo de login por correo permite que alguien bloquee una cuenta ajena durante 15 minutos. Se acepta en el piloto.
-4. El historial de 30 días usa una única cuenta sintética inactiva. Opcional: mostrar un aviso "Datos de demostración" en el panel del administrador.
+4. El historial de 30 días usa dos cuentas sintéticas inactivas (un estudiante y un donante). Opcional: mostrar un aviso "Datos de demostración" en el panel del administrador.
 5. El rojo `#C8102E` es provisional hasta tener el código del manual de marca. Hay que cambiarlo en 4 sitios.
 6. Tipografía del sistema, sin descargar Inter.
 7. El botón secundario usa contorno neutro y no rojo.

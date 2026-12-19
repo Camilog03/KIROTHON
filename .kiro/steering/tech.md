@@ -19,7 +19,9 @@ inclusion: always
 ## Comandos
 | Qué | Comando |
 |---|---|
-| Pruebas del backend | `cd backend && npm test` |
+| Instalar el frontend (raíz del repo) | `npm run instalar` |
+| Demo completa: datos + API + web (raíz) | `npm run demo` |
+| Pruebas del backend (raíz o `backend/`) | `npm test` |
 | Datos de prueba | `cd backend && npm run seed` |
 | Backend en desarrollo | `cd backend && npm run dev` |
 | Tipos del frontend | `cd frontend && npm run typecheck` |
@@ -33,5 +35,5 @@ Antes de dar una tarea por terminada, deben pasar `npm test` (backend) y `npm ru
 - Nunca escribas claves, tokens ni contraseñas en el código, la documentación ni los archivos de configuración de Kiro. En producción `JWT_SECRET` y `QR_SECRET` son obligatorios. Los valores `dev-...` de `config.ts` son solo para desarrollo local.
 - Las contraseñas de los usuarios de prueba del seed son datos ficticios de demostración, no credenciales reales.
 
-## Camino a AWS (pendiente)
-Cognito, DynamoDB, EventBridge/TTL, SES y Amplify. Mantén la lógica de negocio separada del almacenamiento para facilitar esa migración.
+## Trabajo futuro (fuera de esta entrega)
+La entrega corre solo en local. La arquitectura futura en AWS (Cognito, DynamoDB, EventBridge Scheduler, SES y hosting del frontend) está descrita en `.kiro/specs/plato-solidario/design.md`, sección 7. No hay nada de eso implementado. Mantén la lógica de negocio separada del almacenamiento para facilitar esa migración.

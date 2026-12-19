@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
-import { Alerta, Boton, CLASE_ENLACE, Campo, Seleccion, Tarjeta, Titulo } from '../ui';
+import { Alerta, Boton, CLASE_ENLACE, Campo, Icono, Seleccion, Tarjeta, Titulo } from '../ui';
 
 export default function Registro() {
   const nav = useNavigate();
@@ -52,7 +52,12 @@ export default function Registro() {
       <Tarjeta>
         <Titulo>Revisa tu correo</Titulo>
         <p className="mb-4">Te enviamos un código de 6 números a <strong>{f.correo}</strong>.</p>
-        {pista && <div className="mb-4"><Alerta tipo="info">Modo desarrollo: tu código es <strong>{pista}</strong> (también sale en la consola del backend).</Alerta></div>}
+        {pista && (
+          <div role="status" className="mb-4 rounded-xl border-2 border-dashed border-univalle-600 bg-univalle-50 p-3 text-sm">
+            <p className="font-bold text-univalle-800"><Icono c="🧪" /> Versión de demostración: los correos no se envían</p>
+            <p className="mt-1 text-stone-900">Tu código de verificación es <strong className="font-mono text-lg tracking-widest">{pista}</strong>. Escríbelo aquí abajo para activar tu cuenta.</p>
+          </div>
+        )}
         <form onSubmit={verificar} className="space-y-4">
           <Campo etiqueta="Código de verificación" inputMode="numeric" autoComplete="one-time-code" required value={codigo} onChange={(e) => setCodigo(e.target.value)} />
           {error && <Alerta>{error}</Alerta>}

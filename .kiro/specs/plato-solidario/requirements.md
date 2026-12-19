@@ -83,13 +83,13 @@ Zona horaria de referencia: `America/Bogota` (UTC-5). "Sistema" = backend + fron
 ## Requisitos no funcionales
 - **NF1 Privacidad:** cumplir la Ley 1581 de 2012; mostrar política y pedir autorización.
 - **NF2 Anonimato técnico:** el registro de entregas que ve el aliado guarda solo el ID de la reserva. La relación estudiante-reserva solo la usa el backend para aplicar límites.
-- **NF3 Seguridad:** todos los endpoints, salvo registro, verificación, login y salud, requieren JWT y validan el rol. Los QR se firman con HMAC-SHA256. Las contraseñas se guardan con scrypt.
-- **NF4 Rendimiento:** la lista de platos debe cargar en menos de 2 s con 4G.
+- **NF3 Seguridad:** todos los endpoints requieren JWT y validan el rol, salvo: registro, verificación, reenvío de código, login, `GET /salud`, `GET /impacto` (solo dos números agregados) y `GET /dev/correos` (solo existe fuera de producción). Los QR se firman con HMAC-SHA256. Las contraseñas se guardan con scrypt.
+- **NF4 Rendimiento:** la lista de platos debe cargar en menos de 2 s con 4G. (No medido todavía: pendiente de verificación manual.)
 - **NF5 Accesibilidad:** WCAG 2.1 AA (contraste, etiquetas, navegación con lector de pantalla).
 - **NF6 Idioma y tono:** español colombiano, cercano y respetuoso. Nunca usar "pobre", "necesitado" ni "caridad".
 - **NF7 Móvil primero:** responsive e instalable como PWA.
-- **NF8 Costo:** funcionar dentro de la capa gratuita de AWS en el despliegue futuro.
-- **NF9 Ejecución local:** el sistema completo DEBE poder ejecutarse en una máquina local sin servicios de AWS.
+- **NF8 Costo (requisito del despliegue futuro, fuera de esta entrega):** la arquitectura de AWS debe funcionar dentro de la capa gratuita para el volumen de un piloto universitario.
+- **NF9 Ejecución local (requisito vigente de esta entrega):** el sistema completo DEBE poder ejecutarse en una máquina local, sin servicios de AWS ni de pago, con Node.js 22.18 o superior, usando `npm run instalar` y `npm run demo`.
 
 ## Decisiones tomadas ante ambigüedades
-Se tomaron las propuestas por defecto planteadas al usuario (pendiente de su confirmación): límite diario por tipo; vencidas contadas por mes calendario; horarios en `America/Bogota`; el aliado define el horario al confirmar una donación; los cupos de donación no usados pueden reabrirse y los excedentes no; el aliado ve el nombre del donante solo si no donó de forma anónima.
+Se adoptaron estas decisiones: límite diario por tipo; vencidas contadas por mes calendario; horarios en `America/Bogota`; el aliado define el horario al confirmar una donación; los cupos de donación no usados pueden reabrirse y los excedentes no; el aliado ve el nombre del donante solo si no donó de forma anónima.

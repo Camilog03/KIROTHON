@@ -1,0 +1,12 @@
+{
+  "name": "plato-solidario-univalle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Banco de alimentos estudiantil digital para la Universidad del Valle. Se ejecuta solo en local.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "instalar": "npm --prefix frontend install --no-audit --no-fund",
+    "demo": "node scripts/demo.mjs",
+    "test": "npm --prefix backend test"
+  }
+}

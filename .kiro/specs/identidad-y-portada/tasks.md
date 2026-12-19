@@ -1,10 +1,10 @@
 # Tareas: Identidad visual, portada y presentación
 
-> **Estado: aprobada. En ejecución.** Prioridad si falta tiempo: M1, M2 y M4.
+> **Estado: aprobada y ejecutada** (M1 a M5, C1 a C4 y C6). Pendiente solo la verificación manual (C5 y el criterio de los 10 segundos).
 
 Leyenda: `[x]` hecho · `[ ]` pendiente.
 Después de cada bloque: `cd backend && npm test` y `cd frontend && npm run build` (este último lo corre el usuario si el entorno no tiene npm).
-El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
+El despliegue en AWS (antes "M6") quedó fuera de alcance: esta entrega corre solo en local.
 
 ## M1. Identidad visual (R9)
 - [x] M1.1 Paleta `univalle` en `tailwind.config.js` con la constante `ROJO_PRINCIPAL`
@@ -25,7 +25,7 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 ## M3. Experiencia (R11)
 - [x] M3.1 Cuenta regresiva en `MiPlato.tsx`
 - [x] M3.2 Mensaje de impacto y agradecimiento en `Donaciones.tsx`
-- [x] M3.3 Encabezado con identidad, sin partirse a 360 px
+- [x] M3.3 Encabezado con identidad, sin partirse a 360 px (la revisión visual a 360 px es parte de C5)
 - [x] M3.4 Revisión de estados vacíos en todas las páginas
 - [x] M3.5 Resultado de validación a pantalla casi completa, 3 s, cierre con toque y último resultado visible
 
@@ -47,14 +47,14 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [x] C2 Revisión de lenguaje (procedimiento de la skill `lenguaje-digno`) sobre textos visibles y correos: 13 textos mejorados y prueba `lenguaje.test.ts`
 - [x] C3 `cd backend && npm test`: 42 pruebas pasan con Node 22.24 y 24.24
 - [x] C4 Bitácora `docs/uso-de-kiro.md` e informe `docs/revision-accesibilidad-y-lenguaje.md`
-- [ ] C5 Revisión con lector de pantalla, Lighthouse y zoom (pendiente, manual)
-- [ ] C6 `cd frontend && npm install && npm run build` (pendiente: lo corre el usuario)
+- [ ] C5 Revisión con lector de pantalla, Lighthouse y zoom — **Pendiente de verificación manual**
+- [x] C6 `cd frontend && npm install && npm run build` — verificado por el equipo en su computador: compila sin errores
 
 ## Criterios de aceptación finales
 - [x] No queda ninguna clase `emerald-*` en el frontend (`grep -rn emerald frontend` → 0)
-- [ ] Un usuario sin sesión que entra a `/` ve la portada, entiende el problema y sabe qué hacer en menos de 10 segundos (**pendiente: revisión en el navegador**)
-- [x] Los errores se distinguen claramente de los elementos de marca (por código; falta la revisión visual en el navegador)
+- [ ] Un usuario sin sesión que entra a `/` ve la portada, entiende el problema y sabe qué hacer en menos de 10 segundos — **Pendiente de verificación manual**
+- [x] Los errores se distinguen claramente de los elementos de marca (por código; la revisión visual es parte de C5)
 - [x] Todas las combinaciones de color cumplen contraste AA y están en `design.md`
 - [x] Los horarios de la demo son realistas
-- [ ] `npm test` del backend (42 pruebas, Node 22.24 y 24.24: **pasan**) y `npm run build` del frontend (**pendiente: lo corre el usuario**, el sandbox no tiene npm)
+- [x] `npm test` del backend (42 pruebas, Node 22.24 y 24.24) y `npm run build` del frontend (verificado por el equipo en su computador): pasan
 - [x] Este `tasks.md` queda actualizado con lo hecho y lo pendiente
