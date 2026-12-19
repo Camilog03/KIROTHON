@@ -86,3 +86,17 @@ export function estadisticasCsv(ctx: Ctx): string {
   ];
   return filas.map((f) => f.map(celda).join(',')).join('\n') + '\n';
 }
+
+/**
+ * Cifras públicas para la portada. SOLO números agregados: nunca nombres, correos ni ids.
+ * El mes se calcula en hora de Colombia (UTC-5).
+ */
+export function impacto(ctx: Ctx): { platosEntregadosMes: number; cafeteriasAliadas: number } {
+  const [anio, mes] = mesLocal(ctx.now()).split('-').map(Number) as [number, number];
+  const desde = new Date(Date.UTC(anio, mes - 1, 1, 5)).toISOString(); // 00:00 en Colombia
+  const hasta = new Date(Date.UTC(anio, mes, 1, 5)).toISOString();
+  return {
+    platosEntregadosMes: get(ctx, 'SELECT COUNT(*) AS n FROM entregas WHERE fecha >= ? AND fecha < ?', desde, hasta)!.n as number,
+    cafeteriasAliadas: get(ctx, `SELECT COUNT(*) AS n FROM aliados WHERE estado = 'aprobado'`)!.n as number,
+  };
+}

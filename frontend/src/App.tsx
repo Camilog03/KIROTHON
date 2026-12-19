@@ -3,6 +3,7 @@ import { useAuth } from './auth';
 import { Cargando } from './ui';
 import type { Rol } from './types';
 import Login from './pages/Login';
+import Portada from './pages/Portada';
 import Registro from './pages/Registro';
 import Privacidad from './pages/Privacidad';
 import Platos from './pages/Platos';
@@ -24,7 +25,7 @@ function Protegida({ rol, children }: { rol: Rol; children: JSX.Element }) {
 function Inicio() {
   const { usuario, cargando } = useAuth();
   if (cargando) return <Cargando />;
-  return <Navigate to={usuario ? INICIO[usuario.rol] : '/entrar'} replace />;
+  return usuario ? <Navigate to={INICIO[usuario.rol]} replace /> : <Portada />;
 }
 
 function Menu() {

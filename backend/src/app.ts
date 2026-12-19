@@ -42,6 +42,8 @@ const uid = (r: Req) => r.user!.id as string;
 
 // ---- Públicas ----
 ruta('GET', '/salud', 'publico', () => ({ ok: true }));
+ruta('GET', '/impacto', 'publico', (r) =>
+  new Respuesta(200, 'application/json', JSON.stringify(admin.impacto(r.ctx)), { 'Cache-Control': 'public, max-age=60' }));
 ruta('POST', '/auth/registro', 'publico', (r) => creado(auth.registrar(r.ctx, r.body)));
 ruta('POST', '/auth/verificar', 'publico', (r) => auth.verificar(r.ctx, r.body));
 ruta('POST', '/auth/reenviar', 'publico', (r) => auth.reenviarCodigo(r.ctx, r.body));

@@ -125,3 +125,16 @@ test('donante: registra, ve su historial sin identidades; el aliado confirma', a
   assert.equal((await api('GET', '/cupos?tipo=almuerzo', est)).data.length, antes + 1);
   assert.equal((await api('POST', `/aliado/donaciones/${pendientes.data[0].id}/confirmar`, aliado, { inicio: new Date().toISOString(), fin: new Date(Date.now() + 3600_000).toISOString() })).status, 409);
 });
+
+test('GET /impacto es público y solo devuelve dos números', async () => {
+  const res = await fetch(`${base}/impacto`); // sin token
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('cache-control') ?? '', /max-age=60/);
+  const data = (await res.json()) as Record<string, unknown>;
+  assert.deepEqual(Object.keys(data).sort(), ['cafeteriasAliadas', 'platosEntregadosMes']);
+  for (const v of Object.values(data)) assert.ok(typeof v === 'number' && Number.isInteger(v) && v >= 0);
+  // también por el prefijo /api que usa el frontend
+  assert.deepEqual(await (await fetch(`${base}/api/impacto`)).json(), data);
+  // nada que parezca un dato personal
+  assert.doesNotMatch(JSON.stringify(data), /@|estudiante|correo|nombre|id/i);
+});

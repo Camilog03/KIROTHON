@@ -17,10 +17,10 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [x] M1.8 Comprobar que `grep -rn emerald frontend/src` no devuelve nada
 
 ## M2. Portada pública (R10)
-- [ ] M2.1 `GET /api/impacto` en el backend y su prueba (solo dos claves, ambas números)
-- [ ] M2.2 `Portada.tsx` con título, botones, "¿Cómo funciona?", privacidad, contador y pie
-- [ ] M2.3 `Inicio` en `App.tsx` muestra la portada sin sesión
-- [ ] M2.4 `?rol=estudiante|donante` en `Registro.tsx`, ignorando otros valores
+- [x] M2.1 `GET /api/impacto` en el backend y su prueba (solo dos claves, ambas números)
+- [x] M2.2 `Portada.tsx` con título, botones, "¿Cómo funciona?", privacidad, contador y pie
+- [x] M2.3 `Inicio` en `App.tsx` muestra la portada sin sesión
+- [x] M2.4 `?rol=estudiante|donante` en `Registro.tsx`, ignorando otros valores
 
 ## M3. Experiencia (R11)
 - [ ] M3.1 Cuenta regresiva en `MiPlato.tsx`

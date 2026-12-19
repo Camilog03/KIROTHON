@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { Alerta, Boton, Campo, Seleccion, Tarjeta, Titulo } from '../ui';
 
 export default function Registro() {
   const nav = useNavigate();
-  const [rol, setRol] = useState('estudiante');
+  const [params] = useSearchParams();
+  // Solo se preselecciona estudiante o donante; cualquier otro valor se ignora.
+  const rolUrl = params.get('rol');
+  const [rol, setRol] = useState(rolUrl === 'estudiante' || rolUrl === 'donante' ? rolUrl : 'estudiante');
   const [f, setF] = useState({ nombre: '', correo: '', password: '', cafeteria: '', ubicacion: '', horario: '' });
   const [autoriza, setAutoriza] = useState(false);
   const [error, setError] = useState('');

@@ -69,6 +69,10 @@ Texto normal exige 4.5:1. Bordes, íconos y foco exigen 3:1.
 | Borde `stone-500` sobre `stone-50` (campos sobre el fondo general) | 4.59 | AA (no texto) |
 | Relleno `green-700` sobre `stone-200` (barra de progreso) | 3.99 | AA (no texto) |
 | Relleno `univalle-600` sobre blanco (barras de demanda) | 5.88 | AA (no texto) |
+| `univalle-800` sobre `univalle-50` (título de la portada) | 9.76 | AA |
+| `stone-800` sobre `univalle-50` (subtítulo de la portada) | 13.85 | AA |
+| `univalle-800` sobre `univalle-100` (hover "Quiero donar") | 8.77 | AA |
+| `univalle-700` sobre `univalle-50` (enlace "Entrar" en la portada) | 7.14 | AA |
 
 Dos problemas detectados y su corrección:
 1. El foco azul no se ve sobre el encabezado rojo. En el encabezado el foco será blanco.
