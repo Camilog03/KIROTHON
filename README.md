@@ -3,7 +3,7 @@
 Banco de alimentos estudiantil digital para la Universidad del Valle (sede Meléndez, Cali).
 Conecta de forma **digna y anónima** a estudiantes que necesitan almorzar con donantes y cafeterías aliadas.
 
-Esta versión corre **100 % en tu computador**, sin servicios de AWS.
+Esta versión corre **100 % en tu computador**, sin servicios de AWS(Con posible implementacion en Amplify).
 
 - Especificación: [`.kiro/specs/plato-solidario/`](.kiro/specs/plato-solidario) (`requirements.md`, `design.md`, `tasks.md`)
 - Backend: `backend/` (Node 24, sin dependencias externas, SQLite)
