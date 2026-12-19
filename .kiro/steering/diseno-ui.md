@@ -16,7 +16,7 @@ Se define en `frontend/tailwind.config.js` como `theme.extend.colors.univalle` (
 | `univalle-800` | `#7F0A1D` | títulos y texto de marca |
 | `univalle-900` | `#5C0715` | elemento activo del menú |
 
-> Estado actual: el código todavía usa `emerald-*`. La migración a `univalle-*` es la tarea M1 de `.kiro/specs/identidad-y-portada/tasks.md`. Al editar un componente, usa `univalle-*` y no agregues clases `emerald-*` nuevas.
+> Estado actual: la migración a `univalle-*` está hecha (tarea M1 de `.kiro/specs/identidad-y-portada/tasks.md`) y no queda ninguna clase `emerald-*`. No las vuelvas a introducir: usa `univalle-*`, `green-*` (éxito), `sky-*` (información) y los colores `alerta-*` (error).
 
 ## El rojo de marca no es el rojo de error
 En una app el rojo también significa "error". Para no confundirlos:

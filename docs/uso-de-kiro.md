@@ -16,7 +16,7 @@ Cada entrada indica qué hicimos, para qué sirve, un ejemplo concreto de activa
 ## 1. Specs
 - **Qué hicimos:** dos specs, cada una con `requirements.md` (EARS), `design.md` y `tasks.md` con casillas de avance.
   - `plato-solidario`: R1 a R8, arquitectura, modelo de datos, API y diagramas. Está implementada en local.
-  - `identidad-y-portada`: R9 a R14 (identidad visual, portada, experiencia, datos de demo, límite de login y versión de Node). **Borrador pendiente de aprobación.**
+  - `identidad-y-portada`: R9 a R14 (identidad visual, portada, experiencia, datos de demo, límite de login y versión de Node). **Aprobada e implementada** (M1 a M5). Pendientes: `npm run build` del frontend y revisión visual en el navegador.
   - `despliegue-demo-gratis`: todavía no existe. Cubrirá el despliegue en AWS.
 - **Para qué:** acordar el alcance antes de escribir código. Las preguntas sobre ambigüedades se resolvieron en la spec.
 - **Ejemplo concreto:** al calcular contrastes para R9 se detectaron dos fallos de accesibilidad (foco azul sobre el encabezado rojo, 1.14:1, y bordes de campo de 2.52:1) y se documentaron en `.kiro/specs/identidad-y-portada/design.md` antes de programar el cambio.
