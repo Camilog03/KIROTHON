@@ -1,4 +1,5 @@
-import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth';
 import { Cargando } from './ui';
 import type { Rol } from './types';
@@ -57,12 +58,30 @@ function Menu() {
   );
 }
 
+const TITULOS: Record<string, string> = {
+  '/entrar': 'Entrar', '/registro': 'Crear cuenta', '/privacidad': 'Política de privacidad', '/platos': 'Platos disponibles',
+  '/mi-plato': 'Mi plato', '/donaciones': 'Donaciones', '/aliado': 'Mi cafetería', '/admin': 'Panel de Bienestar Universitario',
+};
+
+/** En una app de una sola página, al cambiar de pantalla se actualiza el título y el foco pasa al contenido. */
+function useAnunciarRuta() {
+  const { pathname } = useLocation();
+  const primera = useRef(true);
+  useEffect(() => {
+    const t = TITULOS[pathname];
+    document.title = t ? `${t} · Plato Solidario Univalle` : 'Plato Solidario Univalle';
+    if (primera.current) { primera.current = false; return; }
+    document.getElementById('contenido')?.focus();
+  }, [pathname]);
+}
+
 export default function App() {
+  useAnunciarRuta();
   return (
     <>
-      <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:bg-white focus:p-2">Saltar al contenido</a>
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:font-semibold focus:text-univalle-800">Saltar al contenido</a>
       <Menu />
-      <main id="contenido" className="mx-auto max-w-3xl px-4 py-6">
+      <main id="contenido" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-6 focus:outline-none">
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/entrar" element={<Login />} />

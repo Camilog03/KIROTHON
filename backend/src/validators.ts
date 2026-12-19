@@ -16,6 +16,16 @@ export function esCorreoInstitucional(correo: string): boolean {
   return esCorreoValido(c) && c.endsWith(DOMINIO_INSTITUCIONAL) && c.length > DOMINIO_INSTITUCIONAL.length;
 }
 
+/** Cantidad con su plural: "5 almuerzos", "1 desayuno". Se usa en los correos. */
+export const platos = (n: number, tipo: string): string => `${n} ${tipo}${n === 1 ? '' : 's'}`;
+
+/** Nombre del campo como lo diría una persona, para no mostrar identificadores técnicos en los mensajes. */
+const ETIQUETAS: Record<string, string> = {
+  password: 'contraseña', correo: 'correo', codigo: 'código', nombre: 'nombre', ubicacion: 'ubicación', horario: 'horario',
+  descripcion: 'descripción', cantidad: 'cantidad', inicio: 'hora de inicio', fin: 'hora de fin', tipo: 'tipo de comida',
+};
+const etiqueta = (campo: string): string => ETIQUETAS[campo] ?? campo;
+
 type Obj = Record<string, unknown>;
 
 export function obj(v: unknown): Obj {
@@ -28,7 +38,7 @@ export function obj(v: unknown): Obj {
 export function texto(o: Obj, campo: string, min = 1, max = 200): string {
   const v = o[campo];
   if (typeof v !== 'string' || v.trim().length < min || v.trim().length > max) {
-    throw new HttpError(400, 'datos_invalidos', `Revisa el campo "${campo}".`);
+    throw new HttpError(400, 'datos_invalidos', `Revisa el campo "${etiqueta(campo)}".`);
   }
   return v.trim();
 }
@@ -42,7 +52,7 @@ export function textoOpcional(o: Obj, campo: string, max = 200): string {
 export function entero(o: Obj, campo: string, min: number, max: number): number {
   const v = o[campo];
   if (typeof v !== 'number' || !Number.isInteger(v) || v < min || v > max) {
-    throw new HttpError(400, 'datos_invalidos', `"${campo}" debe ser un número entero entre ${min} y ${max}.`);
+    throw new HttpError(400, 'datos_invalidos', `El campo "${etiqueta(campo)}" debe ser un número entero entre ${min} y ${max}.`);
   }
   return v;
 }
@@ -58,7 +68,7 @@ export function tipo(o: Obj, campo = 'tipo'): Tipo {
 export function fechaIso(o: Obj, campo: string): string {
   const v = o[campo];
   const t = typeof v === 'string' ? Date.parse(v) : NaN;
-  if (Number.isNaN(t)) throw new HttpError(400, 'datos_invalidos', `La fecha "${campo}" no es válida.`);
+  if (Number.isNaN(t)) throw new HttpError(400, 'datos_invalidos', `La ${etiqueta(campo)} no es válida. Revísala e inténtalo de nuevo.`);
   return new Date(t).toISOString();
 }
 

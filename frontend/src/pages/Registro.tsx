@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
-import { Alerta, Boton, Campo, Seleccion, Tarjeta, Titulo } from '../ui';
+import { Alerta, Boton, CLASE_ENLACE, Campo, Seleccion, Tarjeta, Titulo } from '../ui';
 
 export default function Registro() {
   const nav = useNavigate();
@@ -81,14 +81,14 @@ export default function Registro() {
           <Campo etiqueta="Horario de atención" required value={f.horario} onChange={cambiar('horario')} />
           <Alerta tipo="info">Tu cuenta quedará pendiente hasta que Bienestar Universitario la apruebe.</Alerta>
         </>)}
-        <label className="flex items-start gap-3 text-sm">
+        <label className="flex min-h-12 items-start gap-3 py-2 text-sm">
           <input type="checkbox" className="mt-1 h-5 w-5" checked={autoriza} onChange={(e) => setAutoriza(e.target.checked)} required />
           <span>Autorizo el tratamiento de mis datos personales según la <Link to="/privacidad" className="font-semibold text-univalle-700 underline">política de privacidad</Link> (Ley 1581 de 2012).</span>
         </label>
         {error && <Alerta>{error}</Alerta>}
         <Boton type="submit" disabled={enviando} className="w-full">{enviando ? 'Creando…' : 'Crear cuenta'}</Boton>
       </form>
-      <p className="mt-4 text-center text-sm">¿Ya tienes cuenta? <Link className="font-semibold text-univalle-700 underline" to="/entrar">Entrar</Link></p>
+      <p className="mt-4 text-center text-sm">¿Ya tienes cuenta? <Link className={CLASE_ENLACE} to="/entrar">Entrar</Link></p>
     </Tarjeta>
   );
 }

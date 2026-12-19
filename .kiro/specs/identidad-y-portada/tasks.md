@@ -42,11 +42,19 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [x] M5.2 Límite de intentos de login con sus pruebas
 - [x] M5.3 README: recorrido sugerido que empieza por la portada
 
+## Cierre de calidad (accesibilidad y lenguaje)
+- [x] C1 Revisión de accesibilidad (procedimiento de la skill `revisar-accesibilidad`) sobre Portada, MiPlato, Donaciones, PanelAliado, PanelAdmin, Registro y App: 13 hallazgos corregidos
+- [x] C2 Revisión de lenguaje (procedimiento de la skill `lenguaje-digno`) sobre textos visibles y correos: 13 textos mejorados y prueba `lenguaje.test.ts`
+- [x] C3 `cd backend && npm test`: 42 pruebas pasan con Node 22.24 y 24.24
+- [x] C4 Bitácora `docs/uso-de-kiro.md` e informe `docs/revision-accesibilidad-y-lenguaje.md`
+- [ ] C5 Revisión con lector de pantalla, Lighthouse y zoom (pendiente, manual)
+- [ ] C6 `cd frontend && npm install && npm run build` (pendiente: lo corre el usuario)
+
 ## Criterios de aceptación finales
 - [x] No queda ninguna clase `emerald-*` en el frontend (`grep -rn emerald frontend` → 0)
 - [ ] Un usuario sin sesión que entra a `/` ve la portada, entiende el problema y sabe qué hacer en menos de 10 segundos (**pendiente: revisión en el navegador**)
 - [x] Los errores se distinguen claramente de los elementos de marca (por código; falta la revisión visual en el navegador)
 - [x] Todas las combinaciones de color cumplen contraste AA y están en `design.md`
 - [x] Los horarios de la demo son realistas
-- [ ] `npm test` del backend (39 pruebas, Node 22.24 y 24.24: **pasan**) y `npm run build` del frontend (**pendiente: lo corre el usuario**, el sandbox no tiene npm)
+- [ ] `npm test` del backend (42 pruebas, Node 22.24 y 24.24: **pasan**) y `npm run build` del frontend (**pendiente: lo corre el usuario**, el sandbox no tiene npm)
 - [x] Este `tasks.md` queda actualizado con lo hecho y lo pendiente

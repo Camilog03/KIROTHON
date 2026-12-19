@@ -64,6 +64,31 @@ Cada entrada indica qué hicimos, para qué sirve, un ejemplo concreto de activa
 - **Requisito:** `uvx` (paquete `uv`) instalado en la máquina donde corre Kiro.
 - **Evidencia pendiente de completar:** una consulta real (por ejemplo, sobre variables de entorno en Amplify Hosting) y su resultado.
 
+## Registro de la funcionalidad `identidad-y-portada` (sesión del Kirothon)
+Solo se marca como **real** lo que ocurrió en esta sesión de Kiro Web. Lo demás sigue como "esperado" o "pendiente".
+
+### Flujo Spec (real)
+1. **Requisitos:** se redactó `requirements.md` (EARS) con R9 a R14. Se pidieron decisiones sobre las ambigüedades antes de programar.
+2. **Diseño:** `design.md` con paleta, tabla de contrastes y decisiones por aprobar. Al calcular contrastes se detectaron dos fallos antes de escribir código (foco azul sobre el encabezado rojo, 1.14:1, y bordes de campo de 2.52:1).
+3. **Reubicación:** a pedido del equipo, R9 a R12 se movieron de la spec `plato-solidario` a una spec nueva (`identidad-y-portada`) y el despliegue en AWS quedó para otra (`despliegue-demo-gratis`, todavía no creada).
+4. **Aprobación:** el equipo aprobó la spec y sus 8 decisiones de diseño.
+5. **Tareas:** `tasks.md` guió la ejecución M1 a M5 en orden de prioridad (M1, M2, M4 y luego M3 y M5), con casillas marcadas al terminar cada bloque, una ejecución de `npm test` por bloque y un commit por bloque.
+6. **Resultado medible:** de 23 a 42 pruebas del backend, todas verdes con Node 22.24 y 24.24. Quedan pendientes el `npm run build` del frontend y la revisión visual (no hay acceso a npm ni a un navegador en el sandbox).
+
+### Skills
+| Skill | ¿Se usó en esta sesión? | Cómo | Resultado |
+|---|---|---|---|
+| `revisar-accesibilidad` | **Sí, de forma manual** | Se leyó `SKILL.md` y se siguieron sus pasos sobre 7 páginas y los componentes compartidos | 13 hallazgos y todos corregidos. Informe en `docs/revision-accesibilidad-y-lenguaje.md` |
+| `lenguaje-digno` | **Sí, de forma manual** | Igual: se siguió `SKILL.md` sobre textos de pantalla, mensajes de error y los 8 correos | 0 palabras prohibidas y 13 textos mejorados. Prueba nueva que lo vigila |
+| `verificar-anonimato` | **No** | No se invocó en esta sesión | Pendiente (ejemplo "esperado" en la sección 4) |
+
+**Matiz importante:** estas dos skills no se activaron por el mecanismo automático de Kiro. En esta sesión de Kiro Web el catálogo de skills aparecía vacío, así que se aplicó el procedimiento escrito en cada `SKILL.md` leyéndolo a mano. Que Kiro las descubra y active por sí mismo sigue sin verificarse y depende de las capturas E6 a E8 de la sección "Evidencia pendiente".
+
+### Lo que NO ocurrió en esta sesión (sigue pendiente de evidencia)
+- Hooks de archivo: no corren en Kiro Web (solo en IDE y CLI V3). Capturas E1 a E5.
+- MCP `aws-docs`: no se usó. Capturas E9 y E10.
+- Steering: los archivos existen en el repositorio, pero no se comprobó que Kiro Web los cargara en esta sesión. Captura E11.
+
 ## Evidencia pendiente
 Lista exacta de capturas que debe tomar la persona que abra el repositorio en **Kiro IDE**. Cada una convierte en "real" un ejemplo hoy marcado como "esperado". Mientras no exista la evidencia, el ejemplo se queda como "esperado". Marca la casilla y pega el texto (o enlaza la imagen) en la sección indicada.
 

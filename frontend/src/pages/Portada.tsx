@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import { CLASE_ENLACE, Icono } from '../ui';
 
 interface Impacto { platosEntregadosMes: number; cafeteriasAliadas: number }
 
@@ -44,13 +45,15 @@ export default function Portada() {
           </Link>
         </div>
         <p className="mt-4 text-sm">
-          ¿Ya tienes cuenta? <Link to="/entrar" className="font-semibold text-univalle-700 underline">Entrar</Link>
+          ¿Ya tienes cuenta? <Link to="/entrar" className={CLASE_ENLACE}>Entrar</Link>
         </p>
         {impacto && (
-          <p role="status" className="mt-6 inline-block rounded-full bg-white px-5 py-2 font-semibold text-univalle-800 shadow-sm">
-            {impacto.platosEntregadosMes > 0
-              ? `🍽️ ${impacto.platosEntregadosMes} ${impacto.platosEntregadosMes === 1 ? 'plato entregado' : 'platos entregados'} este mes en ${impacto.cafeteriasAliadas} ${impacto.cafeteriasAliadas === 1 ? 'cafetería aliada' : 'cafeterías aliadas'}`
-              : '🌱 Estamos empezando: este mes puedes ser de los primeros en compartir un plato.'}
+          <p className="mt-6 inline-block rounded-full bg-white px-5 py-2 font-semibold text-univalle-800 shadow-sm">
+            {impacto.platosEntregadosMes > 0 ? (
+              <><Icono c="🍽️" /> {impacto.platosEntregadosMes} {impacto.platosEntregadosMes === 1 ? 'plato entregado' : 'platos entregados'} este mes en {impacto.cafeteriasAliadas} {impacto.cafeteriasAliadas === 1 ? 'cafetería aliada' : 'cafeterías aliadas'}</>
+            ) : (
+              <><Icono c="🌱" /> Estamos empezando: este mes puedes ser de los primeros en compartir un plato.</>
+            )}
           </p>
         )}
       </section>
@@ -79,7 +82,7 @@ export default function Portada() {
 
       <footer className="border-t border-stone-300 pt-4 text-center text-sm text-stone-700">
         <p>Proyecto estudiantil · Universidad del Valle · Cali</p>
-        <p className="mt-1"><Link to="/privacidad" className="font-semibold text-univalle-700 underline">Política de privacidad</Link></p>
+        <p className="mt-1"><Link to="/privacidad" className={CLASE_ENLACE}>Política de privacidad</Link></p>
       </footer>
     </div>
   );

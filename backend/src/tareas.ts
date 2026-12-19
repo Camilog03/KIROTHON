@@ -31,7 +31,7 @@ export function procesarTareas(ctx: Ctx): { vencidas: number; avisos: number; re
     iso, new Date(ahora.getTime() + 3600 * 1000).toISOString());
   for (const r of proximas) {
     run(ctx, 'UPDATE reservas SET aviso_1h = 1 WHERE id = ?', r.id);
-    enviarCorreo(ctx, r.correo, 'Tu plato vence en 1 hora', `Tu reserva en ${r.aliado} vence en menos de 1 hora. Si no puedes ir, cancélala para que otra persona pueda usarla.`);
+    enviarCorreo(ctx, r.correo, 'Tu plato vence en 1 hora', `Tu plato en ${r.aliado} te espera: la reserva vence en menos de 1 hora. Si no puedes ir, cancélala desde la app para que otra persona pueda recibirlo.`);
   }
 
   // 3. Recordatorio amable
@@ -43,7 +43,7 @@ export function procesarTareas(ctx: Ctx): { vencidas: number; avisos: number; re
     if (n >= lim.umbral_no_recogidas! && !get(ctx, 'SELECT 1 FROM recordatorios WHERE estudiante_id = ? AND mes = ?', estudianteId, mes)) {
       run(ctx, 'INSERT INTO recordatorios (estudiante_id, mes) VALUES (?, ?)', estudianteId, mes);
       const u = get(ctx, 'SELECT correo FROM usuarios WHERE id = ?', estudianteId)!;
-      enviarCorreo(ctx, u.correo, 'Un recordatorio amable', 'Este mes no recogiste algunos platos reservados. Si no puedes ir, cancela a tiempo para que otra persona pueda usarlos. Puedes seguir reclamando con normalidad.');
+      enviarCorreo(ctx, u.correo, 'Un recordatorio amable', '¡Hola! Este mes algunos platos que reservaste se vencieron sin recogerse, y eso les pasa a muchas personas. Si un día no puedes ir, cancela la reserva desde la app y así otra persona podrá recibir ese plato. Puedes seguir reclamando con normalidad.');
       recordatorios++;
     }
   }

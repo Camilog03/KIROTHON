@@ -3,7 +3,7 @@ import { all, get, run, type Ctx } from './db.ts';
 import { HttpError } from './errors.ts';
 import { enviarCorreo } from './mailer.ts';
 import { diaLocal } from './time.ts';
-import { entero, obj, textoOpcional, tipo, ventana } from './validators.ts';
+import { entero, obj, platos, textoOpcional, tipo, ventana } from './validators.ts';
 
 const mapCupo = (r: any) => ({
   id: r.id, tipo: r.tipo, descripcion: r.descripcion, origen: r.origen,
@@ -28,7 +28,7 @@ export function avisarNuevosCupos(ctx: Ctx, cupoId: string): void {
   const c = get(ctx, `${SELECT_CUPO} WHERE c.id = ?`, cupoId);
   if (!c) return;
   for (const u of all(ctx, `SELECT correo FROM usuarios WHERE rol = 'estudiante' AND estado = 'activo' AND notif_cupos = 1`)) {
-    enviarCorreo(ctx, u.correo, 'Hay platos disponibles', `Hay ${c.cantidad_disponible} cupo(s) de ${c.tipo} en ${c.aliado_nombre} (${c.ubicacion_campus}). Entra a Plato Solidario para reclamar el tuyo.`);
+    enviarCorreo(ctx, u.correo, 'Hay platos disponibles hoy', `Hay ${platos(c.cantidad_disponible, c.tipo)} disponibles en ${c.aliado_nombre} (${c.ubicacion_campus}). Entra a Plato Solidario y reclama el tuyo cuando quieras.`);
   }
 }
 

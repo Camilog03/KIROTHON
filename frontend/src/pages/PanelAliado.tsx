@@ -1,8 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api, fechaHora, horaDeHoyAIso, rango } from '../api';
 import { useAuth } from '../auth';
 import Escaner from '../Escaner';
-import { Alerta, Boton, Campo, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
+import { Alerta, Boton, Campo, Cargando, Icono, NOMBRE_TIPO, Secciones, Seleccion, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 import { TIPOS, type Cupo } from '../types';
 
 type Pestana = 'validar' | 'publicar' | 'donaciones' | 'cupos';
@@ -29,12 +29,7 @@ export default function PanelAliado() {
   return (
     <>
       <Titulo>{usuario?.aliado?.nombre}</Titulo>
-      <div role="tablist" aria-label="Secciones" className="mb-4 flex flex-wrap gap-2">
-        {(Object.keys(nombres) as Pestana[]).map((p) => (
-          <button key={p} role="tab" aria-selected={pestana === p} onClick={() => setPestana(p)}
-            className={`min-h-11 rounded-full px-4 font-medium ${pestana === p ? 'bg-univalle-600 text-white' : 'border border-stone-500 bg-white'}`}>{nombres[p]}</button>
-        ))}
-      </div>
+      <Secciones valor={pestana} onCambiar={setPestana} opciones={nombres} />
       {pestana === 'validar' && <Validar />}
       {pestana === 'publicar' && <Publicar />}
       {pestana === 'donaciones' && <DonacionesPendientes />}
@@ -45,6 +40,9 @@ export default function PanelAliado() {
 
 /** Resultado a pantalla casi completa: se lee rápido en una fila con gente. */
 function ResultadoGrande({ res, onCerrar }: { res: Resultado; onCerrar: () => void }) {
+  // Al cerrarse, el foco vuelve al elemento que lo tenía antes de abrir el resultado.
+  const previo = useRef<Element | null>(document.activeElement);
+  useEffect(() => () => { const el = previo.current as HTMLElement | null; if (el?.isConnected) el.focus(); }, []);
   useEffect(() => {
     const t = setTimeout(onCerrar, 3000);
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && onCerrar();
@@ -105,7 +103,7 @@ function Validar() {
           <Boton variante="secundario" className="mt-3 w-full" onClick={() => setCamara(false)}>Cerrar cámara</Boton>
         </>
       ) : (
-        <Boton className="w-full" onClick={() => setCamara(true)}>📷 Escanear QR</Boton>
+        <Boton className="w-full" onClick={() => setCamara(true)}><Icono c="📷" /> Escanear QR</Boton>
       )}
       {ultimo && (
         <p role="status" className="mt-3 rounded-xl bg-stone-100 px-3 py-2 text-sm">
@@ -205,7 +203,7 @@ function DonacionesPendientes() {
                   <Boton className="w-full" onClick={() => confirmar(d.id)}>Confirmar pago recibido</Boton>
                 </div>
               ) : (
-                <Boton className="mt-3 w-full" onClick={() => setElegida(d.id)}>Confirmar donación</Boton>
+                <Boton className="mt-3 w-full" aria-label={`Confirmar donación de ${d.cantidad} ${NOMBRE_TIPO[d.tipo]}`} onClick={() => setElegida(d.id)}>Confirmar donación</Boton>
               )}
             </Tarjeta>
           </li>
@@ -249,7 +247,7 @@ function MisCupos({ onPublicar }: { onPublicar: () => void }) {
                 <p className="font-bold">{NOMBRE_TIPO[c.tipo]} · {c.cantidadDisponible} de {c.cantidadTotal} disponibles</p>
                 <p className="text-sm text-stone-700">{c.origen === 'excedente' ? 'Excedente' : 'Cupo solidario'} · {rango(c.inicio, c.fin)}{vencido ? ' · Horario terminado' : ''}</p>
                 {vencido && c.origen === 'donacion' && c.cantidadDisponible > 0 && (
-                  <Boton variante="secundario" className="mt-2" onClick={() => reabrir(c)}>Reabrir hasta las 11:59 p.m. de hoy</Boton>
+                  <Boton variante="secundario" className="mt-2" aria-label={`Reabrir hasta las 11:59 p.m. de hoy: ${NOMBRE_TIPO[c.tipo]}, ${c.cantidadDisponible} disponibles`} onClick={() => reabrir(c)}>Reabrir hasta las 11:59 p.m. de hoy</Boton>
                 )}
               </Tarjeta>
             </li>

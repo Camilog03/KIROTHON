@@ -118,5 +118,5 @@ function avisarEntrega(ctx: Ctx, donacionId: string): void {
   const d = get(ctx, `SELECT d.cantidad, u.correo FROM donaciones d JOIN usuarios u ON u.id = d.donante_id WHERE d.id = ?`, donacionId);
   if (!d) return;
   const n = get(ctx, `SELECT COUNT(*) AS n FROM entregas e JOIN cupos c ON c.id = e.cupo_id WHERE c.donacion_id = ?`, donacionId)!.n;
-  enviarCorreo(ctx, d.correo, 'Tus cupos están ayudando', `Ya se entregaron ${n} de ${d.cantidad} cupos de tu donación. ¡Gracias por tu aporte!`);
+  enviarCorreo(ctx, d.correo, 'Tu donación está llegando', `Tu donación ya llegó a ${n} de ${d.cantidad} ${d.cantidad === 1 ? 'estudiante' : 'estudiantes'}. ¡Gracias por compartir!`);
 }

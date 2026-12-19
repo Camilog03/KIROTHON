@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, descargarCsv } from '../api';
-import { Alerta, Boton, Campo, Cargando, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
+import { Alerta, Boton, Campo, Cargando, Icono, Secciones, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 
 type Pestana = 'aliados' | 'limites' | 'estadisticas';
 interface Aliado { id: string; nombre: string; ubicacion: string; horario: string; estado: string; correo: string }
@@ -25,12 +25,7 @@ export default function PanelAdmin() {
           <Alerta tipo="info"><strong>Datos de demostración.</strong> Las cifras, cafeterías e historial de este panel son ficticios y se crearon para la presentación.</Alerta>
         </div>
       )}
-      <div role="tablist" aria-label="Secciones" className="mb-4 flex flex-wrap gap-2">
-        {(Object.keys(nombres) as Pestana[]).map((k) => (
-          <button key={k} role="tab" aria-selected={p === k} onClick={() => setP(k)}
-            className={`min-h-11 rounded-full px-4 font-medium ${p === k ? 'bg-univalle-600 text-white' : 'border border-stone-500 bg-white'}`}>{nombres[k]}</button>
-        ))}
-      </div>
+      <Secciones valor={p} onCambiar={setP} opciones={nombres} />
       {p === 'estadisticas' && <Estadisticas s={stats.datos} cargando={stats.cargando} error={stats.error} />}
       {p === 'aliados' && <Aliados />}
       {p === 'limites' && <Limites />}
@@ -58,8 +53,8 @@ function Aliados() {
               <p className="text-sm text-stone-700">{a.ubicacion} · {a.horario}</p>
               <p className="text-sm text-stone-700">{a.correo}</p>
               <div className="mt-2 flex gap-2">
-                {a.estado !== 'aprobado' && <Boton onClick={() => decidir(a.id, 'aprobar')}>Aprobar</Boton>}
-                {a.estado !== 'rechazado' && <Boton variante="peligro" onClick={() => decidir(a.id, 'rechazar')}>Rechazar</Boton>}
+                {a.estado !== 'aprobado' && <Boton aria-label={`Aprobar ${a.nombre}`} onClick={() => decidir(a.id, 'aprobar')}>Aprobar</Boton>}
+                {a.estado !== 'rechazado' && <Boton variante="peligro" aria-label={`Rechazar ${a.nombre}`} onClick={() => decidir(a.id, 'rechazar')}>Rechazar</Boton>}
               </div>
             </Tarjeta>
           </li>
@@ -116,7 +111,7 @@ function Estadisticas({ s, cargando, error }: { s: Stats | null; cargando: boole
   return (
     <div className="space-y-6">
       <p className="text-sm text-stone-700">Cifras agregadas y anónimas. No es posible ver qué estudiante reclamó qué plato.</p>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Dato n={s.entregadosHoy} t="Entregados hoy" />
         <Dato n={s.entregadosSemana} t="Esta semana" />
         <Dato n={s.entregadosMes} t="Este mes" />
@@ -142,7 +137,7 @@ function Estadisticas({ s, cargando, error }: { s: Stats | null; cargando: boole
         {s.cafeteriasMasActivas.length === 0 && <p className="text-stone-700">Aún no hay entregas registradas. Aparecerán cuando una cafetería valide su primer plato.</p>}
         <ol className="list-decimal pl-5">{s.cafeteriasMasActivas.map((c) => <li key={c.cafeteria}>{c.cafeteria}: {c.entregados} entregas</li>)}</ol>
       </Tarjeta>
-      <Boton variante="secundario" className="w-full" onClick={() => descargarCsv('/admin/estadisticas.csv', 'estadisticas.csv')}>⬇️ Exportar a CSV</Boton>
+      <Boton variante="secundario" className="w-full" onClick={() => descargarCsv('/admin/estadisticas.csv', 'estadisticas.csv')}><Icono c="⬇️" /> Exportar a CSV</Boton>
     </div>
   );
 }

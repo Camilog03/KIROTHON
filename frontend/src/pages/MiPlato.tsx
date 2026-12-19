@@ -2,7 +2,7 @@ import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, hora, rango } from '../api';
-import { Alerta, Boton, Cargando, NOMBRE_TIPO, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
+import { Alerta, Boton, Cargando, Icono, NOMBRE_TIPO, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 import type { Reserva } from '../types';
 
 const minutosHasta = (iso: string) => Math.max(0, Math.ceil((Date.parse(iso) - Date.now()) / 60_000));
@@ -34,7 +34,7 @@ function CuentaRegresiva({ expiraEn }: { expiraEn: string }) {
     <div className="mt-3">
       <p className={`inline-block rounded-xl px-4 py-2 font-semibold ${urgente ? 'border-l-4 border-amber-700 bg-amber-50 text-amber-900' : 'text-stone-800'}`}>
         <span aria-hidden="true">{urgente ? '⏰ ' : '🕒 '}</span>
-        {min === 0 ? 'Tu reserva venció' : `Te quedan ${formatoTiempo(min)} para recogerlo`}
+        {min === 0 ? 'Tu reserva ya venció. Puedes reclamar otro plato cuando quieras' : `Te quedan ${formatoTiempo(min)} para recogerlo`}
         {urgente && <span> · ¡Ya casi!</span>}
       </p>
       <p className="sr-only" aria-live="polite">{aviso}</p>
@@ -81,12 +81,15 @@ export default function MiPlato() {
       <Titulo>Tu plato está reservado</Titulo>
       <Tarjeta className="text-center">
         <p className="text-lg font-bold">{NOMBRE_TIPO[r.plato.tipo]} · {r.plato.aliado}</p>
-        <p className="text-stone-700">📍 {r.plato.ubicacion}</p>
+        <p className="text-stone-700"><Icono c="📍" /> {r.plato.ubicacion}</p>
         <p className="mb-3 text-stone-700">Recoge de {rango(r.plato.inicio, r.plato.fin)} (vence a las {hora(r.expiraEn)})</p>
         {imagen && <img src={imagen} alt="Código QR para recoger tu plato" className="mx-auto h-64 w-64" />}
         <CuentaRegresiva expiraEn={r.expiraEn} />
         <p className="mt-3 text-sm text-stone-700">¿No funciona el QR? Dile este código a la persona de la cafetería:</p>
-        <p className="font-mono text-4xl font-bold tracking-[0.3em]" aria-label={`Código ${r.codigoCorto.split('').join(' ')}`}>{r.codigoCorto}</p>
+        <p className="font-mono text-4xl font-bold tracking-[0.3em]">
+          <span aria-hidden="true">{r.codigoCorto}</span>
+          <span className="sr-only">{r.codigoCorto.split('').join(' ')}</span>
+        </p>
       </Tarjeta>
       <div className="mt-4">
         {confirmando ? (
@@ -94,7 +97,7 @@ export default function MiPlato() {
             <p className="mb-3">¿Seguro que quieres cancelar? El plato quedará libre para otra persona.</p>
             <div className="flex gap-3">
               <Boton variante="peligro" onClick={cancelar} className="flex-1">Sí, cancelar</Boton>
-              <Boton variante="secundario" onClick={() => setConfirmando(false)} className="flex-1">Mantener</Boton>
+              <Boton variante="secundario" autoFocus onClick={() => setConfirmando(false)} className="flex-1">Mantener</Boton>
             </div>
           </Tarjeta>
         ) : (

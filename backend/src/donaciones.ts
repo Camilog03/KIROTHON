@@ -4,7 +4,7 @@ import { all, get, run, transaccion, type Ctx } from './db.ts';
 import { HttpError } from './errors.ts';
 import { enviarCorreo } from './mailer.ts';
 import { diaLocal } from './time.ts';
-import { entero, obj, tipo, ventana } from './validators.ts';
+import { entero, obj, platos, tipo, ventana } from './validators.ts';
 
 export function crear(ctx: Ctx, donanteId: string, body: unknown) {
   const o = obj(body);
@@ -14,7 +14,7 @@ export function crear(ctx: Ctx, donanteId: string, body: unknown) {
   const id = crypto.randomUUID();
   run(ctx, `INSERT INTO donaciones (id, donante_id, aliado_id, tipo, cantidad, anonimo, estado, fecha) VALUES (?, ?, ?, ?, ?, ?, 'pendiente', ?)`,
     id, donanteId, a.id, tipo(o), entero(o, 'cantidad', 1, 200), o.anonimo === true ? 1 : 0, ctx.now().toISOString());
-  return { id, estado: 'pendiente', mensaje: `Registramos tu donación. Cuando ${a.nombre} confirme el pago, los cupos quedarán disponibles.` };
+  return { id, estado: 'pendiente', mensaje: `¡Gracias por compartir! Registramos tu donación. Cuando ${a.nombre} confirme el pago, los platos quedarán disponibles para estudiantes de Univalle.` };
 }
 
 export function mias(ctx: Ctx, donanteId: string) {
@@ -47,7 +47,7 @@ export function confirmar(ctx: Ctx, usuarioId: string, donacionId: string, body:
     return d;
   });
   const donante = get(ctx, 'SELECT correo FROM usuarios WHERE id = ?', d.donante_id)!;
-  enviarCorreo(ctx, donante.correo, 'Tu donación fue confirmada', `${a.nombre} confirmó tu donación de ${d.cantidad} cupo(s) de ${d.tipo}. Ya están disponibles. ¡Gracias!`);
+  enviarCorreo(ctx, donante.correo, 'Tu donación fue confirmada', `¡Gracias por compartir! ${a.nombre} confirmó tu donación: ${platos(d.cantidad, d.tipo)} ${d.cantidad === 1 ? 'ya está disponible' : 'ya están disponibles'} para estudiantes de Univalle.`);
   avisarNuevosCupos(ctx, cupoId);
-  return { mensaje: 'Donación confirmada. Los cupos ya están disponibles para los estudiantes.', cupoId };
+  return { mensaje: 'Donación confirmada. Los platos ya están disponibles para los estudiantes.', cupoId };
 }

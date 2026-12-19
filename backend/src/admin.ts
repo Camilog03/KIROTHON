@@ -17,7 +17,7 @@ export function decidirAliado(ctx: Ctx, aliadoId: string, decision: 'aprobado' |
   if (!a) throw new HttpError(404, 'aliado_no_encontrado', 'No encontramos esa cafetería.');
   run(ctx, 'UPDATE aliados SET estado = ? WHERE id = ?', decision, aliadoId);
   enviarCorreo(ctx, a.correo, decision === 'aprobado' ? 'Tu cafetería fue aprobada' : 'Sobre tu solicitud en Plato Solidario',
-    decision === 'aprobado' ? `${a.nombre} ya puede publicar cupos y validar entregas.` : `Por ahora no pudimos aprobar a ${a.nombre}. Comunícate con Bienestar Universitario.`);
+    decision === 'aprobado' ? `¡Buenas noticias! ${a.nombre} ya fue aprobada y puede publicar cupos y validar entregas. Gracias por sumarte a Plato Solidario.` : `Gracias por tu interés en Plato Solidario. Por ahora no pudimos aprobar a ${a.nombre}. Si tienes dudas, comunícate con Bienestar Universitario.`);
   return { id: aliadoId, estado: decision };
 }
 

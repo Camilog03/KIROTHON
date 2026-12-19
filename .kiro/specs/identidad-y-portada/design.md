@@ -103,6 +103,13 @@ Pila del sistema (`ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif`), t
 - **Resultado de validación:** capa `fixed inset-0` con `role="alertdialog"`. Se cierra con un toque o a los 3 s. Tras cerrar, el escáner se reabre si estaba activo. El último resultado queda como texto bajo el escáner.
 - **Estados vacíos:** se revisan todas las páginas (Platos, MiPlato, Donaciones, PanelAliado, PanelAdmin).
 
+### Accesibilidad aplicada en el cierre
+Detalle en `docs/revision-accesibilidad-y-lenguaje.md`. Cambios de diseño que conviene recordar:
+- Los paneles del aliado y del administrador usan `Secciones` (`<nav>` con botones y `aria-current`) y no `role="tab"`, porque el patrón de pestañas exige panel y navegación con flechas.
+- Cada cambio de ruta actualiza `document.title` y mueve el foco al contenido (`main` con `tabIndex={-1}`).
+- Los emojis decorativos se envuelven con `Icono` (`aria-hidden`). Los enlaces que están solos en su línea miden al menos 48 px (`CLASE_ENLACE`).
+- Los textos de ayuda de los campos se asocian con `aria-describedby`.
+
 ## 5. Datos de demostración (R12)
 - `sembrar(ctx, { demo })`. Sin `--demo`: horarios fijos de Colombia y, si ya pasaron, para mañana. Con `--demo`: de la hora redondeada actual a 4 horas después.
 - Historial de 30 días: por cada día se crean cupos pasados (donación y excedente), filas en `entregas` con horas dentro de las franjas y algunas reservas `vencida`. Todas las reservas históricas usan una única cuenta sintética `historial-demo@correounivalle.edu.co`, con estado `inactivo` y contraseña aleatoria que no se guarda. El login exige `estado = 'activo'`, así que nadie puede entrar con ella.

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { api, fechaHora } from '../api';
-import { Alerta, Boton, Campo, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
+import { Alerta, Boton, Campo, Cargando, Icono, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 import { TIPOS, type AliadoPublico, type Donacion } from '../types';
 
 export default function Donaciones() {
@@ -40,7 +40,7 @@ export default function Donaciones() {
             </Seleccion>
             <Campo etiqueta="¿Cuántos pagaste?" type="number" min={1} max={200} required value={cantidad} onChange={(e) => setCantidad(Number(e.target.value))} />
           </div>
-          <label className="flex items-center gap-3">
+          <label className="flex min-h-12 items-center gap-3">
             <input type="checkbox" className="h-5 w-5" checked={anonimo} onChange={(e) => setAnonimo(e.target.checked)} />
             Donar de forma anónima (la cafetería no verá mi nombre)
           </label>
@@ -63,14 +63,14 @@ export default function Donaciones() {
               <p className="font-bold">{d.cantidad} × {NOMBRE_TIPO[d.tipo]} · {d.aliado}</p>
               <p className="text-sm text-stone-700">{fechaHora(d.fecha)}{d.anonimo ? ' · Anónima' : ''}</p>
               {d.estado === 'pendiente'
-                ? <p className="mt-1 text-amber-900">⏳ Pendiente de confirmación por la cafetería</p>
+                ? <p className="mt-1 text-amber-900"><Icono c="⏳" /> Pendiente de confirmación por la cafetería</p>
                 : d.entregados >= d.cantidad
-                  ? <p className="mt-1 font-semibold text-green-900">💛 ¡Gracias! Los {d.cantidad} {d.cantidad === 1 ? 'plato' : 'platos'} de tu donación ya llegaron a estudiantes de Univalle.</p>
+                  ? <p className="mt-1 font-semibold text-green-900"><Icono c="💛" /> ¡Gracias! Los {d.cantidad} {d.cantidad === 1 ? 'plato' : 'platos'} de tu donación ya llegaron a estudiantes de Univalle.</p>
                   : d.entregados === 0
-                    ? <p className="mt-1 text-green-900">✅ Confirmada. Está disponible; en cuanto se entregue el primer plato lo verás aquí.</p>
-                    : <p className="mt-1 text-green-900">Tu donación ya alimentó a {d.entregados} de {d.cantidad} {d.cantidad === 1 ? 'estudiante' : 'estudiantes'} 💛</p>}
+                    ? <p className="mt-1 text-green-900"><Icono c="✅" /> Confirmada. Está disponible; en cuanto se entregue el primer plato lo verás aquí.</p>
+                    : <p className="mt-1 text-green-900">Tu donación ya alimentó a {d.entregados} de {d.cantidad} {d.cantidad === 1 ? 'estudiante' : 'estudiantes'} <Icono c="💛" /></p>}
               {d.estado === 'confirmada' && (
-                <div className="mt-2 h-2 rounded-full bg-stone-200" role="progressbar" aria-valuemin={0} aria-valuemax={d.cantidad} aria-valuenow={d.entregados} aria-label="Cupos entregados">
+                <div className="mt-2 h-2 rounded-full bg-stone-200" role="progressbar" aria-valuemin={0} aria-valuemax={d.cantidad} aria-valuenow={d.entregados} aria-valuetext={`${d.entregados} de ${d.cantidad} entregados`} aria-label="Cupos entregados">
                   <div className="h-2 rounded-full bg-green-700" style={{ width: `${(d.entregados / d.cantidad) * 100}%` }} />
                 </div>
               )}

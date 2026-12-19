@@ -7,6 +7,8 @@ import { DOMINIO_INSTITUCIONAL, esCorreoInstitucional, esCorreoValido, normaliza
 const VIGENCIA_CODIGO_MS = 15 * 60 * 1000;
 const VIGENCIA_TOKEN_S = 8 * 60 * 60;
 const MAX_FALLOS_LOGIN = 5;
+const cuerpoCodigo = (codigo: string) =>
+  `¡Hola! Tu código para activar tu cuenta en Plato Solidario es ${codigo}. Vence en 15 minutos. Si no fuiste tú, puedes ignorar este mensaje.`;
 const VENTANA_LOGIN_MS = 15 * 60 * 1000;
 
 /**
@@ -68,7 +70,7 @@ export function registrar(ctx: Ctx, body: unknown) {
     run(ctx, `INSERT INTO aliados (id, usuario_id, nombre, ubicacion_campus, horario_atencion, estado) VALUES (?, ?, ?, ?, ?, 'pendiente')`,
       crypto.randomUUID(), id, aliado.nombre, aliado.ubicacion, aliado.horario);
   }
-  enviarCorreo(ctx, correo, 'Tu código de verificación – Plato Solidario', `Tu código es ${codigo}. Vence en 15 minutos.`);
+  enviarCorreo(ctx, correo, 'Tu código de verificación – Plato Solidario', cuerpoCodigo(codigo));
   return {
     mensaje: 'Te enviamos un código a tu correo. Escríbelo para activar tu cuenta.',
     ...(ctx.config.devMode ? { codigoDev: codigo } : {}),
@@ -83,7 +85,7 @@ export function verificar(ctx: Ctx, body: unknown) {
   const falla = new HttpError(400, 'codigo_invalido', 'El código no es correcto o ya venció. Revisa tu correo e inténtalo de nuevo.');
   if (!u) throw falla;
   if (u.estado === 'activo') return { mensaje: 'Tu cuenta ya estaba activa.' };
-  if (u.intentos_verif >= 5) throw new HttpError(429, 'demasiados_intentos', 'Demasiados intentos. Pide un código nuevo.');
+  if (u.intentos_verif >= 5) throw new HttpError(429, 'demasiados_intentos', 'Hiciste varios intentos con códigos que no coinciden. Por seguridad, pide un código nuevo para continuar.');
   if (u.codigo_verif !== codigo || !u.codigo_verif_exp || u.codigo_verif_exp <= ctx.now().toISOString()) {
     run(ctx, 'UPDATE usuarios SET intentos_verif = intentos_verif + 1 WHERE id = ?', u.id);
     throw falla;
@@ -100,7 +102,7 @@ export function reenviarCodigo(ctx: Ctx, body: unknown) {
     const codigo = codigoNumerico();
     run(ctx, 'UPDATE usuarios SET codigo_verif = ?, codigo_verif_exp = ?, intentos_verif = 0 WHERE id = ?',
       codigo, new Date(ctx.now().getTime() + VIGENCIA_CODIGO_MS).toISOString(), u.id);
-    enviarCorreo(ctx, correo, 'Tu código de verificación – Plato Solidario', `Tu código es ${codigo}. Vence en 15 minutos.`);
+    enviarCorreo(ctx, correo, 'Tu código de verificación – Plato Solidario', cuerpoCodigo(codigo));
     codigoDev = codigo;
   }
   // Misma respuesta exista o no la cuenta.

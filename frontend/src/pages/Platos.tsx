@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, rango } from '../api';
 import { useAuth } from '../auth';
-import { Alerta, Boton, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, useCarga } from '../ui';
+import { Alerta, Boton, Cargando, Icono, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, useCarga } from '../ui';
 import { TIPOS, type AliadoPublico, type Cupo, type Reserva } from '../types';
 
 export default function Platos() {
@@ -63,10 +63,10 @@ export default function Platos() {
 
       {lista.datos?.length === 0 && (
         <Tarjeta className="text-center">
-          <p className="text-lg font-semibold">Por ahora no hay platos disponibles 🌱</p>
+          <p className="text-lg font-semibold">Por ahora no hay platos disponibles <Icono c="🌱" /></p>
           <p className="my-2 text-stone-700">Aparecen nuevos cupos durante el día. Si quieres, te avisamos por correo.</p>
           <Boton variante={usuario?.notifCupos ? 'secundario' : 'primario'} onClick={() => avisarme(!usuario?.notifCupos)}>
-            {usuario?.notifCupos ? 'Dejar de avisarme' : 'Avisarme cuando haya cupos'}
+            {usuario?.notifCupos ? 'Dejar de avisarme' : 'Avisarme cuando haya platos'}
           </Boton>
         </Tarjeta>
       )}
@@ -79,8 +79,8 @@ export default function Platos() {
                 <div>
                   <h2 className="text-lg font-bold">{NOMBRE_TIPO[c.tipo]} · {c.aliado.nombre}</h2>
                   {c.descripcion && <p className="text-stone-800">{c.descripcion}</p>}
-                  <p className="text-sm text-stone-700">📍 {c.aliado.ubicacion}</p>
-                  <p className="text-sm text-stone-700">🕒 Recoge de {rango(c.inicio, c.fin)}</p>
+                  <p className="text-sm text-stone-700"><Icono c="📍" /> {c.aliado.ubicacion}</p>
+                  <p className="text-sm text-stone-700"><Icono c="🕒" /> Recoge de {rango(c.inicio, c.fin)}</p>
                 </div>
                 <p className="shrink-0 rounded-full bg-univalle-100 px-3 py-1 text-sm font-semibold text-univalle-800">{c.cantidadDisponible} {c.cantidadDisponible === 1 ? 'cupo' : 'cupos'}</p>
               </div>

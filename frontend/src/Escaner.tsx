@@ -19,5 +19,5 @@ export default function Escaner({ onLeido, onError }: { onLeido: (texto: string)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div id="lector-qr" className="mx-auto w-full max-w-sm overflow-hidden rounded-xl" aria-label="Vista de la cámara para escanear el QR" />;
+  return <div id="lector-qr" role="region" className="mx-auto w-full max-w-sm overflow-hidden rounded-xl" aria-label="Vista de la cámara para escanear el QR" />;
 }

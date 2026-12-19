@@ -1,4 +1,4 @@
-import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 export function Boton({ variante = 'primario', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: 'primario' | 'secundario' | 'peligro' }) {
   const estilos = {
@@ -9,12 +9,13 @@ export function Boton({ variante = 'primario', className = '', ...p }: ButtonHTM
   return <button {...p} className={`min-h-12 rounded-xl px-5 py-2 font-semibold disabled:opacity-50 ${estilos} ${className}`} />;
 }
 
-export function Campo({ etiqueta, ayuda, ...p }: React.InputHTMLAttributes<HTMLInputElement> & { etiqueta: string; ayuda?: string }) {
+export function Campo({ etiqueta, ayuda, className = '', ...p }: React.InputHTMLAttributes<HTMLInputElement> & { etiqueta: string; ayuda?: string }) {
+  const idAyuda = useId();
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-medium text-stone-800">{etiqueta}</span>
-      <input {...p} className="min-h-12 w-full rounded-xl border border-stone-500 bg-white px-3 py-2" />
-      {ayuda && <span className="mt-1 block text-sm text-stone-700">{ayuda}</span>}
+      <input {...p} aria-describedby={ayuda ? idAyuda : p['aria-describedby']} className={`min-h-12 w-full rounded-xl border border-stone-500 bg-white px-3 py-2 ${className}`} />
+      {ayuda && <span id={idAyuda} className="mt-1 block text-sm text-stone-700">{ayuda}</span>}
     </label>
   );
 }
@@ -75,3 +76,23 @@ export function useCarga<T>(fn: () => Promise<T>, deps: unknown[] = []) {
 }
 
 export const NOMBRE_TIPO: Record<string, string> = { almuerzo: 'Almuerzo', desayuno: 'Desayuno', refrigerio: 'Refrigerio', mercado: 'Mercado' };
+
+/** Emoji decorativo: los lectores de pantalla lo ignoran. */
+export const Icono = ({ c }: { c: string }) => <span aria-hidden="true">{c}</span>;
+
+/** Enlace que está solo en su línea: objetivo táctil de 48 px. */
+export const CLASE_ENLACE = 'inline-flex min-h-12 items-center px-1 font-semibold text-univalle-700 underline';
+
+/** Navegación entre secciones de un panel (botones con aria-current, sin roles de pestaña a medias). */
+export function Secciones<T extends string>({ valor, onCambiar, opciones }: { valor: T; onCambiar: (v: T) => void; opciones: Record<T, string> }) {
+  return (
+    <nav aria-label="Secciones" className="mb-4 flex flex-wrap gap-2">
+      {(Object.keys(opciones) as T[]).map((k) => (
+        <button key={k} onClick={() => onCambiar(k)} aria-current={valor === k ? 'true' : undefined}
+          className={`min-h-12 rounded-full px-4 font-medium ${valor === k ? 'bg-univalle-600 text-white' : 'border border-stone-500 bg-white'}`}>
+          {valor === k && <Icono c="✓ " />}{opciones[k]}
+        </button>
+      ))}
+    </nav>
+  );
+}
