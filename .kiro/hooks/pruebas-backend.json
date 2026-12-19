@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pruebas del backend al guardar",
+      "description": "Ejecuta las 23 pruebas del backend cuando se guarda código o pruebas del backend. Es un comando local: no gasta créditos.",
+      "trigger": "PostFileSave",
+      "matcher": "backend/(src|test)/.*\\.ts$",
+      "action": { "type": "command", "command": "cd backend && npm test" },
+      "timeout": 120
+    }
+  ]
+}

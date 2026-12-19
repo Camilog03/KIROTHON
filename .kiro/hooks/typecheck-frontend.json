@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Tipos del frontend al guardar",
+      "description": "Ejecuta tsc --noEmit cuando se guarda un archivo del frontend. Requiere haber hecho npm install en frontend/. Es un comando local: no gasta créditos.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend/src/.*\\.tsx?$",
+      "action": { "type": "command", "command": "cd frontend && npm run typecheck" },
+      "timeout": 120
+    }
+  ]
+}
