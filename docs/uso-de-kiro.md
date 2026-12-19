@@ -7,16 +7,19 @@ Cada entrada indica qué hicimos, para qué sirve, un ejemplo concreto de activa
 
 | Función | Archivos | Para qué |
 |---|---|---|
-| Specs | `.kiro/specs/plato-solidario/` | Requisitos EARS, diseño y tareas antes de programar |
+| Specs | `.kiro/specs/plato-solidario/` y `.kiro/specs/identidad-y-portada/` | Requisitos EARS, diseño y tareas antes de programar |
 | Steering | `.kiro/steering/` (5 archivos) | Que Kiro conozca el producto, el stack y las reglas de privacidad y diseño sin repetirlas |
 | Hooks | `.kiro/hooks/` (2 archivos) | Correr pruebas y tipos automáticamente al guardar |
 | Skills | `.kiro/skills/` (3 carpetas) | Revisiones repetibles: accesibilidad, lenguaje digno y anonimato |
 | MCP | `.kiro/settings/mcp.json` | Consultar la documentación oficial de AWS para el despliegue |
 
 ## 1. Specs
-- **Qué hicimos:** `requirements.md` en formato EARS (R1 a R12), `design.md` con arquitectura, modelo de datos, API y diagramas, y `tasks.md` con fases y casillas de avance.
+- **Qué hicimos:** dos specs, cada una con `requirements.md` (EARS), `design.md` y `tasks.md` con casillas de avance.
+  - `plato-solidario`: R1 a R8, arquitectura, modelo de datos, API y diagramas. Está implementada en local.
+  - `identidad-y-portada`: R9 a R14 (identidad visual, portada, experiencia, datos de demo, límite de login y versión de Node). **Borrador pendiente de aprobación.**
+  - `despliegue-demo-gratis`: todavía no existe. Cubrirá el despliegue en AWS.
 - **Para qué:** acordar el alcance antes de escribir código. Las preguntas sobre ambigüedades se resolvieron en la spec.
-- **Ejemplo concreto:** al calcular contrastes para R9 se detectaron dos fallos de accesibilidad (foco azul sobre el encabezado rojo, 1.14:1, y bordes de campo de 2.52:1) y se documentaron en `design.md` antes de programar el cambio.
+- **Ejemplo concreto:** al calcular contrastes para R9 se detectaron dos fallos de accesibilidad (foco azul sobre el encabezado rojo, 1.14:1, y bordes de campo de 2.52:1) y se documentaron en `.kiro/specs/identidad-y-portada/design.md` antes de programar el cambio.
 
 ## 2. Steering
 | Archivo | Inclusión | Qué le enseña a Kiro |
@@ -52,14 +55,70 @@ Cada entrada indica qué hicimos, para qué sirve, un ejemplo concreto de activa
 
 - **Para qué:** convertir revisiones que se repiten en procedimientos que Kiro aplica igual cada vez.
 - **Ejemplo esperado:** al crear `GET /api/impacto` (R10), `verificar-anonimato` pide una prueba que compruebe que la respuesta solo contiene dos números.
-- **Evidencia pendiente de completar:** informe real generado por cada skill (se llenará cuando se usen en las tareas M1 a M3).
+- **Evidencia pendiente de completar:** informe real generado por cada skill (se llenará cuando se usen en las tareas M1 a M3 de `identidad-y-portada`).
 
 ## 5. MCP
 - **Qué hicimos:** `aws-docs` (documentación oficial de AWS) en `.kiro/settings/mcp.json`, con `autoApprove` vacío (Kiro pide permiso en cada uso).
-- **Para qué:** consultar documentación actual de Amplify y EC2 al preparar el despliegue (tarea M6), en vez de depender de memoria.
+- **Para qué:** consultar documentación actual de Amplify y EC2 al preparar el despliegue (spec `despliegue-demo-gratis`, aún por crear), en vez de depender de memoria.
 - **Seguridad:** el archivo no contiene claves ni tokens. Si algún día hace falta una, se referencia como `${VARIABLE}`.
 - **Requisito:** `uvx` (paquete `uv`) instalado en la máquina donde corre Kiro.
 - **Evidencia pendiente de completar:** una consulta real (por ejemplo, sobre variables de entorno en Amplify Hosting) y su resultado.
+
+## Evidencia pendiente
+Lista exacta de capturas que debe tomar la persona que abra el repositorio en **Kiro IDE**. Cada una convierte en "real" un ejemplo hoy marcado como "esperado". Mientras no exista la evidencia, el ejemplo se queda como "esperado". Marca la casilla y pega el texto (o enlaza la imagen) en la sección indicada.
+
+**Preparación (una vez):**
+- Abrir la carpeta del repositorio en Kiro IDE, en la rama `feat/plato-solidario-local`.
+- `cd frontend && npm install` (necesario para el hook de tipos).
+- Comprobar que el IDE muestra los 2 hooks, las 3 skills y el servidor MCP `aws-docs`.
+- Para el MCP, tener `uv` instalado (`uvx --version`).
+- Después de cada prueba que modifique un archivo, restaurarlo con `git checkout -- <archivo>`.
+
+### Hooks
+- [ ] **E1. Hook del backend se ejecuta al guardar** (→ sección 3, ejemplo del backend)
+  1. Abrir `backend/src/time.ts`, añadir una línea en blanco al final y guardar.
+  2. Capturar el panel o la salida del hook "Pruebas del backend al guardar" mostrando el comando `cd backend && npm test` y el resultado `23 pass, 0 fail`.
+  3. Restaurar: `git checkout -- backend/src/time.ts`.
+- [ ] **E2. Hook del backend detecta un fallo** (→ convierte el ejemplo "esperado" de la sección 3 en real)
+  1. En `backend/src/db.ts`, cambiar `max_reservas_activas: 1` por `max_reservas_activas: 2` y guardar.
+  2. Capturar la salida del hook con al menos una prueba en rojo (se espera que falle la de límites) y el nombre de la prueba.
+  3. Restaurar: `git checkout -- backend/src/db.ts`. Capturar, opcionalmente, el hook en verde otra vez.
+- [ ] **E3. Hook del frontend se ejecuta al guardar** (→ sección 3)
+  1. Abrir `frontend/src/pages/Platos.tsx`, añadir una línea en blanco al final y guardar.
+  2. Capturar la salida del hook "Tipos del frontend al guardar" con `npm run typecheck` terminando sin errores.
+  3. Restaurar: `git checkout -- frontend/src/pages/Platos.tsx`.
+- [ ] **E4. Hook del frontend detecta un error de tipos**
+  1. En `frontend/src/api.ts`, añadir al final `const x: number = 'a';` y guardar.
+  2. Capturar la salida con el error de TypeScript (archivo, línea y mensaje).
+  3. Restaurar: `git checkout -- frontend/src/api.ts`.
+- [ ] **E5. Los hooks NO se disparan con archivos que no corresponden**
+  1. Guardar `README.md` (o `backend/package.json`) sin cambios.
+  2. Capturar el historial de hooks mostrando que no se ejecutó ninguno.
+
+### Skills
+- [ ] **E6. `revisar-accesibilidad`** (→ sección 4)
+  1. Pedir en el chat: "Usa la skill revisar-accesibilidad sobre frontend/src/pages/Login.tsx".
+  2. Capturar el informe (tabla con archivo, línea, problema, criterio WCAG y cambio propuesto) y que la skill **pida aprobación antes de editar**. No aprobar ninguna edición.
+- [ ] **E7. `lenguaje-digno`**
+  1. Pedir: "Usa la skill lenguaje-digno sobre los mensajes de backend/src/auth.ts y frontend/src/pages/Login.tsx".
+  2. Capturar la tabla de textos actuales y alternativas propuestas. No aprobar ninguna edición.
+- [ ] **E8. `verificar-anonimato`**
+  1. Pedir: "Usa la skill verificar-anonimato sobre backend/src/admin.ts y backend/src/donaciones.ts".
+  2. Capturar el resultado de `grep -rn "estudiante_id\|estudianteId" backend/src` y el reporte final (archivos revisados, hallazgos y resultado de `npm test`).
+
+### MCP
+- [ ] **E9. Servidor `aws-docs` conectado**
+  1. Capturar el panel de MCP del IDE con `aws-docs` en estado conectado.
+- [ ] **E10. Consulta real a la documentación de AWS** (→ sección 5)
+  1. Pedir: "Usando aws-docs, ¿cómo configuro variables de entorno en AWS Amplify Hosting?".
+  2. Capturar el aviso de permiso para usar la herramienta (porque `autoApprove` está vacío) y la respuesta con los enlaces a la documentación.
+
+### Recomendada (steering)
+- [ ] **E11. Steering activo**
+  1. Capturar el panel de Steering con los 5 archivos.
+  2. Con `backend/src/donaciones.ts` abierto, preguntar "¿qué reglas de anonimato aplican a este archivo?" y capturar que la respuesta cita `privacidad-y-anonimato.md`.
+
+**Cómo registrar la evidencia:** en la sección correspondiente, cambiar "Ejemplo esperado" por "Ejemplo real", pegar la salida o el enlace a la imagen, y poner la fecha y la versión de Kiro IDE usada.
 
 ## Verificación de esta configuración
 - Archivos JSON (`mcp.json` y hooks) válidos.

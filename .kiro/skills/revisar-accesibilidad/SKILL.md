@@ -9,7 +9,7 @@ Objetivo: que la app la pueda usar cualquier estudiante, también con lector de 
 **Regla de trabajo: primero propón, después edita.** No modifiques archivos hasta que la persona apruebe la lista de cambios.
 
 ## Pasos
-1. Lee `.kiro/steering/diseno-ui.md` y la tabla de contrastes de `.kiro/specs/plato-solidario/design.md` (sección 8).
+1. Lee `.kiro/steering/diseno-ui.md` y la tabla de contrastes de `.kiro/specs/identidad-y-portada/design.md` (sección 2).
 2. Revisa cada archivo de `frontend/src/pages/`, `frontend/src/ui.tsx`, `frontend/src/App.tsx` y `frontend/src/Escaner.tsx` con esta lista:
    - **Etiquetas:** cada `input`, `select` y `textarea` tiene `<label>` (o `aria-label`). Los botones solo con ícono tienen nombre accesible.
    - **Contraste:** texto normal ≥ 4.5:1; bordes, íconos y foco ≥ 3:1. Calcula el ratio con la fórmula WCAG para cada combinación nueva de clases; no lo estimes a ojo.

@@ -5,7 +5,7 @@ fileMatchPattern: "frontend/src/**/*.tsx"
 # Diseño de la interfaz
 
 ## Paleta de Univalle (rojo institucional)
-Se define en `frontend/tailwind.config.js` como `theme.extend.colors.univalle` (requisito R9). El rojo principal vive en una sola constante, para cambiarlo cuando se tenga el código oficial del manual de marca.
+Se define en `frontend/tailwind.config.js` como `theme.extend.colors.univalle` (requisito R9 de la spec `.kiro/specs/identidad-y-portada/`). El rojo principal vive en una sola constante, para cambiarlo cuando se tenga el código oficial del manual de marca.
 
 | Token | Color | Uso |
 |---|---|---|
@@ -16,7 +16,7 @@ Se define en `frontend/tailwind.config.js` como `theme.extend.colors.univalle` (
 | `univalle-800` | `#7F0A1D` | títulos y texto de marca |
 | `univalle-900` | `#5C0715` | elemento activo del menú |
 
-> Estado actual: el código todavía usa `emerald-*`. La migración a `univalle-*` es la tarea M1 de `tasks.md`. Al editar un componente, usa `univalle-*` y no agregues clases `emerald-*` nuevas.
+> Estado actual: el código todavía usa `emerald-*`. La migración a `univalle-*` es la tarea M1 de `.kiro/specs/identidad-y-portada/tasks.md`. Al editar un componente, usa `univalle-*` y no agregues clases `emerald-*` nuevas.
 
 ## El rojo de marca no es el rojo de error
 En una app el rojo también significa "error". Para no confundirlos:
@@ -27,7 +27,7 @@ En una app el rojo también significa "error". Para no confundirlos:
 - Fondo general `stone-50`, no blanco puro.
 
 ## Accesibilidad (WCAG 2.1 AA, obligatoria)
-- Contraste mínimo 4.5:1 en texto normal y 3:1 en bordes, íconos y foco. Los contrastes verificados están en `design.md` sección 8.
+- Contraste mínimo 4.5:1 en texto normal y 3:1 en bordes, íconos y foco. Los contrastes verificados están en `.kiro/specs/identidad-y-portada/design.md`, sección 2.
 - Objetivos táctiles de al menos 48 px (`min-h-12`).
 - Todo campo con `<label>`; imágenes con `alt`; mensajes con `role="alert"` (errores) o `role="status"` (avisos).
 - Foco visible siempre. Azul `#1D4ED8` sobre fondos claros y blanco sobre superficies rojas (el azul sobre el rojo tiene solo 1.14:1).

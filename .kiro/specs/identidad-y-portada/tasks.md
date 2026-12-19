@@ -1,0 +1,51 @@
+# Tareas: Identidad visual, portada y presentación
+
+> **Estado: borrador pendiente de aprobación. No se programa nada hasta que se apruebe.**
+
+Leyenda: `[x]` hecho · `[ ]` pendiente.
+Después de cada bloque: `cd backend && npm test` y `cd frontend && npm run build` (este último lo corre el usuario si el entorno no tiene npm).
+El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
+
+## M1. Identidad visual (R9)
+- [ ] M1.1 Paleta `univalle` en `tailwind.config.js` con la constante `ROJO_PRINCIPAL`
+- [ ] M1.2 Reemplazar todas las clases `emerald-*` (`ui.tsx`, `App.tsx`, `Escaner.tsx` y `pages/*`)
+- [ ] M1.3 Alertas de error con ⚠️, éxito en verde, información en azul, botón `peligro` con contorno y botón secundario neutro
+- [ ] M1.4 Fondo `stone-50`, tipografía del sistema, títulos en negrita
+- [ ] M1.5 `theme-color`, `theme_color` del manifiesto e `icon.svg` nuevo (plato y corazón blancos sobre `#C8102E`)
+- [ ] M1.6 Foco azul en fondos claros y blanco sobre rojo; bordes de campo a `stone-500`
+- [ ] M1.7 Validar cada combinación nueva y actualizar la tabla de contrastes de `design.md`
+- [ ] M1.8 Comprobar que `grep -rn emerald frontend/src` no devuelve nada
+
+## M2. Portada pública (R10)
+- [ ] M2.1 `GET /api/impacto` en el backend y su prueba (solo dos claves, ambas números)
+- [ ] M2.2 `Portada.tsx` con título, botones, "¿Cómo funciona?", privacidad, contador y pie
+- [ ] M2.3 `Inicio` en `App.tsx` muestra la portada sin sesión
+- [ ] M2.4 `?rol=estudiante|donante` en `Registro.tsx`, ignorando otros valores
+
+## M3. Experiencia (R11)
+- [ ] M3.1 Cuenta regresiva en `MiPlato.tsx`
+- [ ] M3.2 Mensaje de impacto y agradecimiento en `Donaciones.tsx`
+- [ ] M3.3 Encabezado con identidad, sin partirse a 360 px
+- [ ] M3.4 Revisión de estados vacíos en todas las páginas
+- [ ] M3.5 Resultado de validación a pantalla casi completa, 3 s, cierre con toque y último resultado visible
+
+## M4. Datos de demostración (R12)
+- [ ] M4.1 Horarios en `America/Bogota`, pasados → mañana
+- [ ] M4.2 Modo `npm run seed -- --demo`
+- [ ] M4.3 Historial de 30 días con cuenta sintética inactiva
+- [ ] M4.4 Prueba del seed: horarios válidos, historial presente y ninguna respuesta pública con datos personales
+- [ ] M4.5 README: cafeterías ficticias y modo demo
+
+## M5. Correcciones menores (R13 y R14)
+- [ ] M5.1 README y `engines` de `backend/package.json` a `>=22.18` (y su `description`); anotar que se probó con Node 22.24 y 24.24
+- [ ] M5.2 Límite de intentos de login con sus pruebas
+- [ ] M5.3 README: recorrido sugerido que empieza por la portada
+
+## Criterios de aceptación finales
+- [ ] No queda ninguna clase `emerald-*` en el frontend
+- [ ] Un usuario sin sesión que entra a `/` ve la portada, entiende el problema y sabe qué hacer en menos de 10 segundos
+- [ ] Los errores se distinguen claramente de los elementos de marca
+- [ ] Todas las combinaciones de color cumplen contraste AA y están en `design.md`
+- [ ] Los horarios de la demo son realistas
+- [ ] `npm test` del backend y `npm run build` del frontend pasan
+- [ ] Este `tasks.md` queda actualizado con lo hecho y lo pendiente
