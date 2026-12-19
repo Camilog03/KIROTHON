@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { api, fechaHora, horaDeHoyAIso, rango } from '../api';
 import { useAuth } from '../auth';
 import Escaner from '../Escaner';
-import { Alerta, Boton, Campo, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, useCarga } from '../ui';
+import { Alerta, Boton, Campo, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 import { TIPOS, type Cupo } from '../types';
 
 type Pestana = 'validar' | 'publicar' | 'donaciones' | 'cupos';
@@ -38,15 +38,38 @@ export default function PanelAliado() {
       {pestana === 'validar' && <Validar />}
       {pestana === 'publicar' && <Publicar />}
       {pestana === 'donaciones' && <DonacionesPendientes />}
-      {pestana === 'cupos' && <MisCupos />}
+      {pestana === 'cupos' && <MisCupos onPublicar={() => setPestana('publicar')} />}
     </>
+  );
+}
+
+/** Resultado a pantalla casi completa: se lee rápido en una fila con gente. */
+function ResultadoGrande({ res, onCerrar }: { res: Resultado; onCerrar: () => void }) {
+  useEffect(() => {
+    const t = setTimeout(onCerrar, 3000);
+    const tecla = (e: KeyboardEvent) => e.key === 'Escape' && onCerrar();
+    window.addEventListener('keydown', tecla);
+    return () => { clearTimeout(t); window.removeEventListener('keydown', tecla); };
+  }, [onCerrar]);
+  const motivo = res.mensaje.replace(/^❌\s*/, '');
+  return (
+    <div role="alertdialog" aria-modal="true" aria-label={res.valido ? 'Código válido' : 'Código no válido'}
+      className={`fixed inset-0 z-50 flex ${res.valido ? 'bg-green-100 text-green-900' : 'bg-amber-100 text-stone-900'}`}>
+      <button autoFocus onClick={onCerrar} className="flex w-full flex-col items-center justify-center gap-4 p-6 text-center">
+        <span className="text-5xl font-extrabold sm:text-6xl">{res.valido ? res.mensaje : '⚠️ No válido'}</span>
+        {!res.valido && <span className="text-2xl font-semibold">{motivo}</span>}
+        <span className="mt-6 text-base">Toca para cerrar · vuelve al escáner en 3 segundos</span>
+      </button>
+    </div>
   );
 }
 
 function Validar() {
   const [codigo, setCodigo] = useState('');
   const [camara, setCamara] = useState(false);
+  const [volverACamara, setVolverACamara] = useState(false);
   const [res, setRes] = useState<Resultado | null>(null);
+  const [ultimo, setUltimo] = useState<Resultado | null>(null);
   const [error, setError] = useState('');
   const [ocupado, setOcupado] = useState(false);
 
@@ -54,6 +77,7 @@ function Validar() {
     if (ocupado) return;
     setOcupado(true);
     setError('');
+    setVolverACamara(camara);
     try {
       setRes(await api<Resultado>('POST', '/aliado/validar', { codigo: texto }));
       setCamara(false);
@@ -65,18 +89,28 @@ function Validar() {
     }
   }
 
+  // Al cerrar (toque o 3 s) vuelve al escáner si se estaba usando la cámara.
+  const cerrar = () => {
+    setUltimo(res);
+    setRes(null);
+    if (volverACamara) setCamara(true);
+  };
+
   return (
     <Tarjeta>
-      {res && (
-        <div role="status" className={`mb-4 rounded-2xl p-6 text-center text-2xl font-bold ${res.valido ? 'bg-green-100 text-green-900' : 'bg-amber-100 text-stone-900'}`}>{res.mensaje}</div>
-      )}
+      {res && <ResultadoGrande res={res} onCerrar={cerrar} />}
       {camara ? (
         <>
           <Escaner onLeido={validar} onError={(m) => { setError(m); setCamara(false); }} />
           <Boton variante="secundario" className="mt-3 w-full" onClick={() => setCamara(false)}>Cerrar cámara</Boton>
         </>
       ) : (
-        <Boton className="w-full" onClick={() => { setRes(null); setCamara(true); }}>📷 Escanear QR</Boton>
+        <Boton className="w-full" onClick={() => setCamara(true)}>📷 Escanear QR</Boton>
+      )}
+      {ultimo && (
+        <p role="status" className="mt-3 rounded-xl bg-stone-100 px-3 py-2 text-sm">
+          Último resultado: <strong>{ultimo.valido ? ultimo.mensaje : `⚠️ No válido: ${ultimo.mensaje.replace(/^❌\s*/, '')}`}</strong>
+        </p>
       )}
       <form className="mt-4 space-y-3" onSubmit={(e: FormEvent) => { e.preventDefault(); validar(codigo); }}>
         <Campo etiqueta="O escribe el código de 6 caracteres" maxLength={6} autoCapitalize="characters" value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} className="font-mono" />
@@ -149,7 +183,11 @@ function DonacionesPendientes() {
   return (
     <>
       {error && <Alerta>{error}</Alerta>}
-      {datos?.length === 0 && <p className="text-stone-700">No tienes donaciones pendientes de confirmar.</p>}
+      {datos?.length === 0 && (
+        <Vacio icono="💛" titulo="No tienes donaciones por confirmar por ahora">
+          Cuando un donante registre una donación en tu cafetería, aparecerá aquí para que confirmes el pago.
+        </Vacio>
+      )}
       <ul className="space-y-3">
         {datos?.map((d) => (
           <li key={d.id}>
@@ -177,7 +215,7 @@ function DonacionesPendientes() {
   );
 }
 
-function MisCupos() {
+function MisCupos({ onPublicar }: { onPublicar: () => void }) {
   const { datos, cargando, error, recargar } = useCarga(() => api<Cupo[]>('GET', '/aliado/cupos'));
   const [msg, setMsg] = useState('');
 
@@ -196,7 +234,12 @@ function MisCupos() {
     <>
       {error && <Alerta>{error}</Alerta>}
       {msg && <Alerta>{msg}</Alerta>}
-      {datos?.length === 0 && <p className="text-stone-700">Aún no has publicado cupos.</p>}
+      {datos?.length === 0 && (
+        <Vacio icono="🍽️" titulo="Todavía no has publicado cupos">
+          <p className="mb-3">Publica los excedentes del día o tus cupos solidarios, y ayúdanos a que ningún plato se desperdicie.</p>
+          <Boton onClick={onPublicar}>Publicar cupos</Boton>
+        </Vacio>
+      )}
       <ul className="space-y-3">
         {datos?.map((c) => {
           const vencido = new Date(c.fin) <= new Date();

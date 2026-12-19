@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { api, fechaHora } from '../api';
-import { Alerta, Boton, Campo, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, useCarga } from '../ui';
+import { Alerta, Boton, Campo, Cargando, NOMBRE_TIPO, Seleccion, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 import { TIPOS, type AliadoPublico, type Donacion } from '../types';
 
 export default function Donaciones() {
@@ -51,7 +51,11 @@ export default function Donaciones() {
 
       <h2 className="mb-3 mt-8 text-xl font-bold text-univalle-800">Mi historial</h2>
       {historial.cargando && !historial.datos && <Cargando />}
-      {historial.datos?.length === 0 && <p className="text-stone-700">Aún no has registrado donaciones.</p>}
+      {historial.datos?.length === 0 && (
+        <Vacio icono="💛" titulo="Todavía no has dejado ningún plato pagado">
+          Registra tu primera donación con el formulario de arriba. Aquí verás cómo llega a estudiantes de Univalle.
+        </Vacio>
+      )}
       <ul className="space-y-3">
         {historial.datos?.map((d) => (
           <li key={d.id}>
@@ -60,7 +64,11 @@ export default function Donaciones() {
               <p className="text-sm text-stone-700">{fechaHora(d.fecha)}{d.anonimo ? ' · Anónima' : ''}</p>
               {d.estado === 'pendiente'
                 ? <p className="mt-1 text-amber-900">⏳ Pendiente de confirmación por la cafetería</p>
-                : <p className="mt-1 text-green-900">✅ {d.entregados} de {d.cantidad} entregados</p>}
+                : d.entregados >= d.cantidad
+                  ? <p className="mt-1 font-semibold text-green-900">💛 ¡Gracias! Los {d.cantidad} {d.cantidad === 1 ? 'plato' : 'platos'} de tu donación ya llegaron a estudiantes de Univalle.</p>
+                  : d.entregados === 0
+                    ? <p className="mt-1 text-green-900">✅ Confirmada. Está disponible; en cuanto se entregue el primer plato lo verás aquí.</p>
+                    : <p className="mt-1 text-green-900">Tu donación ya alimentó a {d.entregados} de {d.cantidad} {d.cantidad === 1 ? 'estudiante' : 'estudiantes'} 💛</p>}
               {d.estado === 'confirmada' && (
                 <div className="mt-2 h-2 rounded-full bg-stone-200" role="progressbar" aria-valuemin={0} aria-valuemax={d.cantidad} aria-valuenow={d.entregados} aria-label="Cupos entregados">
                   <div className="h-2 rounded-full bg-green-700" style={{ width: `${(d.entregados / d.cantidad) * 100}%` }} />

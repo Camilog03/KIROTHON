@@ -47,6 +47,15 @@ export const Tarjeta = ({ children, className = '' }: { children: ReactNode; cla
   <section className={`rounded-2xl border border-stone-300 bg-white p-4 shadow-sm ${className}`}>{children}</section>
 );
 
+/** Estado vacío cálido: un mensaje amable y, si aplica, una acción clara. */
+export const Vacio = ({ icono = '🌱', titulo, children }: { icono?: string; titulo: string; children?: ReactNode }) => (
+  <Tarjeta className="text-center">
+    <p className="text-3xl" aria-hidden="true">{icono}</p>
+    <p className="mt-1 text-lg font-semibold">{titulo}</p>
+    {children && <div className="mt-2 text-stone-700">{children}</div>}
+  </Tarjeta>
+);
+
 export const Cargando = () => <p role="status" className="py-8 text-center text-stone-700">Cargando…</p>;
 
 export const Titulo = ({ children }: { children: ReactNode }) => <h1 className="mb-4 text-2xl font-bold text-univalle-800">{children}</h1>;

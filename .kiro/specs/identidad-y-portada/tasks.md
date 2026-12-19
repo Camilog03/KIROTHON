@@ -23,11 +23,11 @@ El despliegue en AWS (antes "M6") se movió a la spec `despliegue-demo-gratis`.
 - [x] M2.4 `?rol=estudiante|donante` en `Registro.tsx`, ignorando otros valores
 
 ## M3. Experiencia (R11)
-- [ ] M3.1 Cuenta regresiva en `MiPlato.tsx`
-- [ ] M3.2 Mensaje de impacto y agradecimiento en `Donaciones.tsx`
-- [ ] M3.3 Encabezado con identidad, sin partirse a 360 px
-- [ ] M3.4 Revisión de estados vacíos en todas las páginas
-- [ ] M3.5 Resultado de validación a pantalla casi completa, 3 s, cierre con toque y último resultado visible
+- [x] M3.1 Cuenta regresiva en `MiPlato.tsx`
+- [x] M3.2 Mensaje de impacto y agradecimiento en `Donaciones.tsx`
+- [x] M3.3 Encabezado con identidad, sin partirse a 360 px
+- [x] M3.4 Revisión de estados vacíos en todas las páginas
+- [x] M3.5 Resultado de validación a pantalla casi completa, 3 s, cierre con toque y último resultado visible
 
 ## M4. Datos de demostración (R12)
 - [x] M4.1 Horarios en `America/Bogota`, pasados → mañana

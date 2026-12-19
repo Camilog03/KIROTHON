@@ -30,20 +30,27 @@ function Inicio() {
 
 function Menu() {
   const { usuario, salir } = useAuth();
-  const enlace = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-2 font-medium ${isActive ? 'bg-univalle-900' : 'hover:bg-univalle-700'}`;
+  const enlace = ({ isActive }: { isActive: boolean }) =>
+    `inline-flex min-h-12 items-center rounded-lg px-2 text-sm font-medium sm:px-3 ${isActive ? 'bg-univalle-900' : 'hover:bg-univalle-700'}`;
   return (
     <header className="sobre-rojo bg-univalle-600 text-white">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="text-lg font-bold">🍽️ Plato Solidario</Link>
-        <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 text-sm">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-1 sm:px-4">
+        <Link to="/" className="flex min-h-12 min-w-0 items-center gap-2" aria-label="Plato Solidario Univalle, ir al inicio">
+          <img src="/icon.svg" alt="" className="h-9 w-9 shrink-0 rounded-lg" />
+          <span className="flex flex-col leading-tight">
+            <span className="whitespace-nowrap text-base font-bold">Plato Solidario</span>
+            <span className="text-xs">Univalle</span>
+          </span>
+        </Link>
+        <nav aria-label="Principal" className="flex shrink-0 items-center">
           {usuario?.rol === 'estudiante' && (<>
             <NavLink to="/platos" className={enlace}>Platos</NavLink>
             <NavLink to="/mi-plato" className={enlace}>Mi plato</NavLink>
           </>)}
-          {usuario?.rol === 'donante' && <NavLink to="/donaciones" className={enlace}>Mis donaciones</NavLink>}
+          {usuario?.rol === 'donante' && <NavLink to="/donaciones" className={enlace}>Donaciones</NavLink>}
           {usuario?.rol === 'aliado' && <NavLink to="/aliado" className={enlace}>Mi cafetería</NavLink>}
           {usuario?.rol === 'admin' && <NavLink to="/admin" className={enlace}>Panel</NavLink>}
-          {usuario && <button onClick={salir} className="rounded-lg px-3 py-2 font-medium hover:bg-univalle-700">Salir</button>}
+          {usuario && <button onClick={salir} className="inline-flex min-h-12 items-center rounded-lg px-2 text-sm font-medium hover:bg-univalle-700 sm:px-3">Salir</button>}
         </nav>
       </div>
     </header>

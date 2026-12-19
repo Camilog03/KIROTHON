@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, descargarCsv } from '../api';
-import { Alerta, Boton, Campo, Cargando, Tarjeta, Titulo, useCarga } from '../ui';
+import { Alerta, Boton, Campo, Cargando, Tarjeta, Titulo, Vacio, useCarga } from '../ui';
 
 type Pestana = 'aliados' | 'limites' | 'estadisticas';
 interface Aliado { id: string; nombre: string; ubicacion: string; horario: string; estado: string; correo: string }
@@ -49,6 +49,7 @@ function Aliados() {
   return (
     <>
       {error && <Alerta>{error}</Alerta>}
+      {datos?.length === 0 && <Vacio icono="☕" titulo="Todavía no hay cafeterías registradas">Cuando una cafetería se registre, aparecerá aquí para que la apruebes.</Vacio>}
       <ul className="space-y-3">
         {datos?.map((a) => (
           <li key={a.id}>
@@ -125,7 +126,7 @@ function Estadisticas({ s, cargando, error }: { s: Stats | null; cargando: boole
       </div>
       <Tarjeta>
         <h2 className="mb-2 font-bold">Horarios de mayor demanda</h2>
-        {s.demandaPorHora.length === 0 && <p className="text-stone-700">Aún no hay datos.</p>}
+        {s.demandaPorHora.length === 0 && <p className="text-stone-700">Aún no hay reservas para mostrar. Aparecerán cuando los estudiantes empiecen a reclamar platos.</p>}
         <ul className="space-y-1">
           {s.demandaPorHora.map((h) => (
             <li key={h.hora} className="flex items-center gap-2 text-sm">
@@ -138,7 +139,7 @@ function Estadisticas({ s, cargando, error }: { s: Stats | null; cargando: boole
       </Tarjeta>
       <Tarjeta>
         <h2 className="mb-2 font-bold">Cafeterías más activas</h2>
-        {s.cafeteriasMasActivas.length === 0 && <p className="text-stone-700">Aún no hay entregas.</p>}
+        {s.cafeteriasMasActivas.length === 0 && <p className="text-stone-700">Aún no hay entregas registradas. Aparecerán cuando una cafetería valide su primer plato.</p>}
         <ol className="list-decimal pl-5">{s.cafeteriasMasActivas.map((c) => <li key={c.cafeteria}>{c.cafeteria}: {c.entregados} entregas</li>)}</ol>
       </Tarjeta>
       <Boton variante="secundario" className="w-full" onClick={() => descargarCsv('/admin/estadisticas.csv', 'estadisticas.csv')}>⬇️ Exportar a CSV</Boton>
