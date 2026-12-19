@@ -54,12 +54,9 @@ Se conserva como camino a producción. Nada de esto está implementado, y los eq
 - [x] 6.2 `scripts/demo.mjs`: verifica Node 22.18 o superior, reinicia los datos en modo demo y arranca `[api]` y `[web]` juntos; Ctrl+C detiene los dos
 - [x] 6.3 Versión de demostración: el código de verificación se muestra en pantalla con la franja "Versión de demostración: los correos no se envían"
 - [x] 6.4 `README.md` ordenado para la calificación, con "Cómo usamos Kiro"
-- [x] 6.5 Lista de capturas pendientes en `docs/capturas/LEEME.md`
-- [x] 6.6 Revisión final: sin secretos ni bases de datos versionados, `.kiro` incluido, `mcp.json` sin claves, pruebas verdes
-- [ ] 6.7 Tomar las capturas de `docs/capturas/` (manual)
-- [ ] 6.8 Subir `frontend/package-lock.json` al repositorio (manual: este entorno no tiene npm)
-- [ ] 6.9 Completar la línea de Powers del README (manual)
-- [ ] 6.10 Fusionar el PR #2 a `main` (manual)
+- [x] 6.5 Revisión final: sin secretos ni bases de datos versionados, `.kiro` incluido, `mcp.json` sin claves, pruebas verdes
+- [x] 6.6 Powers: el README y la bitácora indican que no se usaron
+- [ ] 6.7 Fusionar el PR #2 a `main` (manual)
 
 ## Siguientes pasos (trabajo futuro)
 1. Pruebas automáticas del frontend.

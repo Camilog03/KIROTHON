@@ -3,15 +3,7 @@
 **Problema.** Muchos estudiantes de la Universidad del Valle (sede Meléndez, Cali) pasan el día en el campus sin comer bien. La ayuda que existe es informal: quien la necesita no la pide por vergüenza, los donantes no saben a quién ayudar, las cafeterías botan excedentes y Bienestar Universitario no tiene datos.
 **Solución.** Un banco de alimentos estudiantil digital: donantes y cafeterías ofrecen platos, y el estudiante reclama uno en pocos toques y lo recoge con un QR. Es **digno y anónimo**: la cafetería y el donante nunca ven nombre, correo ni código estudiantil. Es **solo en local** y no maneja dinero.
 
-[Capturas](#capturas) · [Inicio rápido](#inicio-rápido) · [Usuarios de prueba](#usuarios-de-prueba) · [Recorrido de 5 minutos](#recorrido-sugerido-para-el-jurado-5-minutos) · [Cómo usamos Kiro](#cómo-usamos-kiro) · [Privacidad](#privacidad-y-anonimato) · [Pruebas](#pruebas) · [Trabajo futuro](#trabajo-futuro) · [Problemas comunes](#problemas-comunes)
-
-## Capturas
-
-| Portada | Estudiante con su QR |
-|---|---|
-| ![Portada de Plato Solidario](docs/capturas/01-portada.png) | ![Pantalla del estudiante con el QR](docs/capturas/02-estudiante-qr.png) |
-| **Panel del aliado (validación)** | **Panel del administrador** |
-| ![Panel del aliado validando un código](docs/capturas/03-panel-aliado.png) | ![Panel del administrador con estadísticas](docs/capturas/04-panel-admin.png) |
+[Inicio rápido](#inicio-rápido) · [Usuarios de prueba](#usuarios-de-prueba) · [Recorrido de 5 minutos](#recorrido-sugerido-para-el-jurado-5-minutos) · [Cómo usamos Kiro](#cómo-usamos-kiro) · [Privacidad](#privacidad-y-anonimato) · [Pruebas](#pruebas) · [Trabajo futuro](#trabajo-futuro) · [Problemas comunes](#problemas-comunes)
 
 ## Inicio rápido
 
@@ -96,7 +88,7 @@ Tres skills en [`.kiro/skills/`](.kiro/skills): `revisar-accesibilidad`, `lengua
 **No usamos MCP.** Se evaluó un servidor de documentación de AWS para un despliegue que quedó fuera de alcance, y lo retiramos: `mcp.json` está vacío y sin claves.
 
 ### Powers
-_Pendiente: el equipo completa cuál power instaló y para qué, o escribe "No usamos powers"._
+No usamos powers en este proyecto.
 
 ### Modos del chat
 - **Spec:** para las funcionalidades.

@@ -13,7 +13,7 @@ Bitácora de las funciones de Kiro en Plato Solidario Univalle. El README la res
 | Hooks | `.kiro/hooks/` (2 archivos) | Creados y probados por fuera; corren en el IDE y el CLI, no en Kiro Web |
 | Skills | `.kiro/skills/` (3 carpetas) | 2 se siguieron a mano (real); 1 sin usar |
 | MCP | `.kiro/settings/mcp.json` (sin servidores) | No se usó |
-| Powers | — | **Pendiente: lo completa el equipo** |
+| Powers | — | No se usaron |
 | Modos del chat | — | Spec, Default y Supervised (ver sección 7) |
 
 ## 1. Specs (desarrollo guiado por especificaciones)
@@ -72,7 +72,7 @@ Bitácora de las funciones de Kiro en Plato Solidario Univalle. El README la res
 Lo que sí se hizo para la "Arquitectura futura": verificar sus afirmaciones sobre DynamoDB y Cognito con búsqueda web contra la documentación oficial (no es MCP). Eso corrigió un error del diseño (el TTL no libera cupos a tiempo). Detalle y fuentes en `.kiro/specs/plato-solidario/design.md`, sección 7.
 
 ## 6. Powers
-**Pendiente: lo completa el equipo.** Indicar qué power se instaló y para qué, o escribir "No usamos powers".
+No usamos powers en este proyecto.
 
 ## 7. Modos del chat
 - **Spec:** para las funcionalidades (requisitos, diseño y tareas antes del código).
